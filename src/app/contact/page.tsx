@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/sections/page-header";
 import { getCauses, getLegalPageByKey, getSite } from "@/lib/data";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { directionsHref, mapEmbedSrc } from "@/lib/site-utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -54,12 +55,13 @@ export default async function ContactPage() {
             <div className="space-y-4">
               <SectionHeading {...contact.map} align="left" />
               <MapEmbed
-                lat={site.contact.geo.lat}
-                lng={site.contact.geo.lng}
-                label={site.business.name}
+                src={mapEmbedSrc(site)}
+                title={site.ui.map.iframeTitle}
                 loadLabel={site.ui.map.load}
                 note={site.ui.map.note}
-                iframeTitle={site.ui.map.iframeTitle}
+                directionsHref={directionsHref(site)}
+                directionsLabel={site.ui.getDirections}
+                externalLabel={site.ui.externalLinkSuffix}
               />
             </div>
           </div>

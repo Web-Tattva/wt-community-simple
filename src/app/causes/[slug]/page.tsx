@@ -54,10 +54,7 @@ export default async function CauseDetailPage({ params }: PageProps<"/causes/[sl
             {cause.image ? (
               <div className="overflow-hidden rounded-xl border bg-muted">
                 <Image
-                  src={cause.image.src}
-                  alt={cause.image.alt}
-                  width={cause.image.width}
-                  height={cause.image.height}
+                  image={cause.image}
                   className="aspect-[3/2] w-full object-cover"
                   sizes="(min-width: 1024px) 58vw, 100vw"
                 />

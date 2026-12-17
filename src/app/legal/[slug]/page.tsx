@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/features/json-ld";
 import { Heading, Section } from "@/components/primitives";
 import { PageHeader } from "@/components/sections/page-header";
-import { getLegalPage, getLegalPages, getSite } from "@/lib/data";
+import { getLegalPageBySlug as getLegalPage, getLegalPages, getSite } from "@/lib/data";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { slugParams } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -40,7 +40,7 @@ export default async function LegalPage({ params }: PageProps<"/legal/[slug]">) 
 
   return (
     <>
-      <PageHeader title={page.title} breadcrumbs={crumbs} breadcrumbLabel={ui.breadcrumb} />
+      <PageHeader title={page.title} homeLabel={ui.home} crumbs={[{ label: page.title }]} breadcrumbLabel={ui.breadcrumb} breadcrumbJsonLd={breadcrumbJsonLd(site, crumbs)} />
       <Section containerSize="narrow">
         <p className="mb-8 text-sm text-muted-foreground">
           {ui.legal.lastUpdated}:{" "}

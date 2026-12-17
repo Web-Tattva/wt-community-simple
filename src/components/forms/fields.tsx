@@ -283,3 +283,11 @@ export function CheckboxField<T extends FieldValues>({
     </FieldShell>
   );
 }
+
+/** Plain labelled wrapper for custom inputs registered with `register()`. */
+export function Field({
+  hint,
+  ...props
+}: { id: string; label: ReactNode; error?: string; hint?: string; className?: string; children: ReactNode }) {
+  return <FieldShell description={hint} {...props} />;
+}

@@ -54,10 +54,7 @@ export default async function EventDetailPage({ params }: PageProps<"/events/[sl
             {ev.image ? (
               <div className="overflow-hidden rounded-xl border bg-muted">
                 <Image
-                  src={ev.image.src}
-                  alt={ev.image.alt}
-                  width={ev.image.width}
-                  height={ev.image.height}
+                  image={ev.image}
                   className="aspect-[3/2] w-full object-cover"
                   sizes="(min-width: 1024px) 58vw, 100vw"
                 />

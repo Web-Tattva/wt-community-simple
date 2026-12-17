@@ -48,10 +48,7 @@ export function GalleryFilter({
           <figure key={item.src} className="group overflow-hidden rounded-xl border bg-card">
             <div className="relative aspect-[3/2] overflow-hidden bg-muted">
               <Image
-                src={item.src}
-                alt={item.alt}
-                width={item.width}
-                height={item.height}
+                image={item}
                 className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               />

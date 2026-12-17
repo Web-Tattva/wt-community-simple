@@ -58,12 +58,12 @@ Every section is a component in `src/components/sections/` taking data and copy 
 | `timings` | `TimingsSection` | `copy`, `timings`, `grouped?`, `notice?`, `viewAll?` | `data/timings.json` |
 | `stats` | `StatsBand` | `stats`, `title` | `data/stats.json` |
 | `live` | `LiveSection` | `copy`, `live`, `playLabel`, `viewAll?` | `data/live.json` |
-| `gallery` | `GalleryGrid` | `items` | `data/gallery.json` |
+| `gallery` | `GalleryGrid` | `items`, `closeLabel` | `data/gallery.json` |
 | `testimonials` | `Testimonials` | `testimonials`, `sampleLabel` | `data/testimonials.json` |
 | `volunteerCta` | `VolunteerCtaSection` | `copy`, `externalLabel` | `site.json` → `blocks.volunteerCta` |
 | `faq` | `FaqSection` | `copy?`, `faqs`, `limit?`, `viewAll?` | `data/faqs.json` |
 | `cta` | `CtaBand` | `title`, `subtitle?`, `primary`, `secondary?`, `externalLabel` | `site.json` → `blocks.cta` |
-| `team` | `TeamGrid` | `members`, `sampleLabel` | `data/team.json` |
+| `team` | `TeamGrid` | `team`, `sampleLabel` | `data/team.json` |
 
 ### Family UI blocks (`src/components/features/`)
 

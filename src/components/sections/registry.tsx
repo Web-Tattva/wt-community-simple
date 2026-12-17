@@ -134,7 +134,7 @@ export async function sharedSections(options: { allCauses?: boolean } = {}): Pro
     gallery: ({ tone, id }) => (
       <Section tone={tone} aria-labelledby={id}>
         <SectionHeading id={id} {...blocks.gallery} />
-        <GalleryGrid items={gallery} />
+        <GalleryGrid items={gallery} closeLabel={ui.close} />
       </Section>
     ),
     testimonials: ({ tone, id }) => (
@@ -163,7 +163,7 @@ export async function sharedSections(options: { allCauses?: boolean } = {}): Pro
     team: ({ tone, id }) => (
       <Section tone={tone} aria-labelledby={id}>
         <SectionHeading id={id} {...blocks.team} />
-        <TeamGrid members={team} sampleLabel={ui.sampleBadge} />
+        <TeamGrid team={team} sampleLabel={ui.sampleBadge} />
       </Section>
     ),
   };

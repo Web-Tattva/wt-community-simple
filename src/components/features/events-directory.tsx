@@ -112,10 +112,7 @@ export function EventsDirectory({ events, ui }: EventsDirectoryProps) {
               {ev.image ? (
                 <div className="relative aspect-[3/2] w-full overflow-hidden bg-muted">
                   <Image
-                    src={ev.image.src}
-                    alt={ev.image.alt}
-                    width={ev.image.width}
-                    height={ev.image.height}
+                    image={ev.image}
                     className="size-full object-cover"
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />

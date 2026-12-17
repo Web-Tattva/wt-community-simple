@@ -49,10 +49,7 @@ export default async function AboutPage() {
                   <Reveal className="lg:col-span-5">
                     <div className="overflow-hidden rounded-xl border bg-muted">
                       <Image
-                        src={about.story.image.src}
-                        alt={about.story.image.alt}
-                        width={about.story.image.width}
-                        height={about.story.image.height}
+                        image={about.story.image}
                         className="size-full object-cover"
                         sizes="(min-width: 1024px) 40vw, 100vw"
                       />
@@ -74,7 +71,7 @@ export default async function AboutPage() {
                   {about.values.title}
                 </Heading>
               </div>
-              <ValuesGrid values={about.values.items} />
+              <ValuesGrid items={about.values.items} />
             </Section>
           ),
         }}

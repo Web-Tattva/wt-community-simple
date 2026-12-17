@@ -27,10 +27,7 @@ export function CausesSection({ copy, causes, ui, learnMoreLabel, viewAll, tone,
               {cause.image ? (
                 <div className="relative aspect-[3/2] w-full overflow-hidden bg-muted">
                   <Image
-                    src={cause.image.src}
-                    alt={cause.image.alt}
-                    width={cause.image.width}
-                    height={cause.image.height}
+                    image={cause.image}
                     className="size-full object-cover"
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />
