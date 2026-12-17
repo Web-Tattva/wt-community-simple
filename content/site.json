@@ -1,253 +1,437 @@
 {
-  "url": "https://example.com",
+  "url": "https://sahyogsevasangh.example.org",
   "locale": "en-IN",
   "business": {
-    "name": "Sample Business",
-    "legalName": "Sample Business Private Limited",
-    "tagline": "Reliable local service, done right.",
-    "description": "Sample Business is a trusted local service provider in Pune. We help families and businesses with friendly, on-time and fairly priced service.",
-    "category": "general",
-    "foundedYear": 2015,
-    "priceRange": "₹₹"
+    "name": "Sahyog Seva Sangh",
+    "legalName": "Sahyog Seva Sangh Charitable Trust",
+    "tagline": "Serving Bengaluru neighbourhoods with dignity since 2014",
+    "description": "A registered community welfare and civic trust in Indiranagar, Bengaluru running daily annadaan kitchens, evening learning centres, health camps and cultural gatherings.",
+    "category": "ngo",
+    "foundedYear": 2014,
+    "priceRange": "₹",
+    "registrationNo": "TRUST/BLR/2014/0892 (Sample)",
+    "pan80g": "AAATS1234EF20214 (Sample 80G)"
   },
   "contact": {
-    "phone": "+91 98765 43210",
-    "whatsapp": "919876543210",
-    "whatsappMessage": "Hi {name}, I found you on your website and would like to know more.",
-    "email": "hello@example.com",
+    "phone": "+91 80 4123 9800",
+    "whatsapp": "919845011223",
+    "whatsappMessage": "Namaste! I would like to know more about {name} programmes and volunteering.",
+    "email": "namaste@sahyogsevasangh.example.org",
     "address": {
-      "street": "Office 101, Sample Plaza, FC Road",
-      "locality": "Shivajinagar",
-      "city": "Pune",
-      "region": "Maharashtra",
-      "postalCode": "411005",
+      "street": "42, 12th Main Road, HAL 2nd Stage",
+      "locality": "Indiranagar",
+      "city": "Bengaluru",
+      "region": "Karnataka",
+      "postalCode": "560038",
       "country": "India",
       "countryCode": "IN"
     },
-    "geo": {
-      "lat": 18.5308,
-      "lng": 73.8475
-    },
+    "geo": { "lat": 12.9716, "lng": 77.6412 },
     "hours": [
-      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "09:30", "closes": "19:00" },
-      { "days": ["Sa"], "opens": "10:00", "closes": "16:00" }
+      { "days": ["Mo", "Tu", "We", "Th", "Fr", "Sa"], "opens": "07:00", "closes": "20:00" },
+      { "days": ["Su"], "opens": "07:30", "closes": "14:00" }
     ],
-    "hoursNote": "Closed on Sundays and public holidays."
+    "hoursNote": "Community kitchen open daily; trust office open Monday to Saturday, 9:30 AM – 6:30 PM."
   },
   "social": [
-    { "platform": "facebook", "url": "https://www.facebook.com/", "label": "Facebook" },
-    { "platform": "instagram", "url": "https://www.instagram.com/", "label": "Instagram" },
-    { "platform": "youtube", "url": "https://www.youtube.com/", "label": "YouTube" },
-    { "platform": "linkedin", "url": "https://www.linkedin.com/", "label": "LinkedIn" }
+    { "platform": "youtube", "url": "https://www.youtube.com/@webtattva", "label": "YouTube" },
+    { "platform": "instagram", "url": "https://www.instagram.com/webtattva", "label": "Instagram" },
+    { "platform": "facebook", "url": "https://www.facebook.com/webtattva", "label": "Facebook" }
   ],
-  "youtube": {
-    "channelUrl": "https://www.youtube.com/",
-    "featuredVideoId": "aqz-KE-bpKQ",
-    "featuredVideoTitle": "A short look at how we work"
-  },
   "nav": {
     "main": [
-      { "label": "Home", "href": "/" },
-      { "label": "About", "href": "/about" },
-      { "label": "Services", "href": "/services" },
-      { "label": "Gallery", "href": "/gallery" },
-      { "label": "FAQ", "href": "/faq" },
-      { "label": "Contact", "href": "/contact" }
+      { "label": "Causes", "href": "/causes" },
+      { "label": "Events", "href": "/events" },
+      { "label": "Timings", "href": "/timings" },
+      { "label": "Live", "href": "/live" },
+      { "label": "Volunteer", "href": "/volunteer" },
+      { "label": "Reports", "href": "/reports" },
+      { "label": "About", "href": "/about" }
     ],
-    "cta": { "label": "Book a visit", "href": "/contact" }
+    "cta": { "label": "Donate", "href": "/donate" }
   },
   "footer": {
-    "about": "Friendly, reliable local service in Pune since 2015. Call or WhatsApp us any working day.",
+    "about": "A neighbourhood-led charitable trust in Bengaluru dedicated to food security, children's education, preventive healthcare and civic heritage.",
     "columns": [
       {
-        "title": "Explore",
+        "title": "Community",
         "links": [
-          { "label": "About us", "href": "/about" },
-          { "label": "Services", "href": "/services" },
-          { "label": "Gallery", "href": "/gallery" },
-          { "label": "FAQ", "href": "/faq" },
-          { "label": "Contact", "href": "/contact" }
+          { "label": "Active Causes", "href": "/causes" },
+          { "label": "Upcoming Events", "href": "/events" },
+          { "label": "Daily Timings", "href": "/timings" },
+          { "label": "Live Broadcast", "href": "/live" }
+        ]
+      },
+      {
+        "title": "Get Involved",
+        "links": [
+          { "label": "Donate (80G)", "href": "/donate" },
+          { "label": "Volunteer With Us", "href": "/volunteer" },
+          { "label": "Photo Gallery", "href": "/gallery" },
+          { "label": "Annual Reports", "href": "/reports" }
+        ]
+      },
+      {
+        "title": "Trust Info",
+        "links": [
+          { "label": "About & History", "href": "/about" },
+          { "label": "Common Questions", "href": "/faq" },
+          { "label": "Contact Office", "href": "/contact" }
         ]
       }
     ],
-    "copyright": "© {year} {name}. All rights reserved."
+    "copyright": "© {year} {name}. Registered Public Charitable Trust."
   },
   "seo": {
-    "titleTemplate": "%s | Sample Business",
-    "defaultTitle": "Sample Business | Reliable local service in Pune",
-    "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit.",
-    "keywords": ["local service Pune", "Sample Business", "Pune"],
+    "titleTemplate": "%s | Sahyog Seva Sangh",
+    "defaultTitle": "Sahyog Seva Sangh — Community Welfare, Seva & Civic Events in Bengaluru",
+    "description": "Neighbourhood community organisation in Indiranagar, Bengaluru. Daily annadaan, evening study centres, medical camps, 80G donations and local events.",
+    "keywords": ["Bengaluru NGO", "community trust", "80G donation", "annadaan seva", "volunteer Bengaluru"],
     "noindex": true
   },
   "compliance": {
-    "cookieNotice": true,
-    "legalPages": {
-      "privacy": true,
-      "terms": true,
-      "refund": true,
-      "shipping": false
-    },
-    "legalLastUpdated": "2026-12-01",
-    "jurisdiction": "Pune, Maharashtra"
+    "cookieNotice": false,
+    "legalPages": { "privacy": true, "terms": true, "refund": true, "shipping": false },
+    "legalLastUpdated": "2026-01-15",
+    "jurisdiction": "Bengaluru, Karnataka",
+    "grievanceOfficer": {
+      "name": "Raghavendra Rao (Sample)",
+      "email": "grievance@sahyogsevasangh.example.org"
+    }
   },
   "features": {
     "lite": false,
     "smoothScroll": false,
     "whatsappButton": true,
     "mobileCallBar": true,
-    "themeToggle": true
+    "themeToggle": false
   },
   "theme": {
+    "colorPreset": "teal",
     "defaultMode": "light"
   },
   "demoBadge": {
     "enabled": true,
-    "label": "Demo website by Web Tattva",
+    "label": "Web Tattva Demo · Sample Data",
     "href": "https://webtattva.com"
   },
   "forms": {
     "endpoint": ""
   },
+  "blocks": {
+    "notices": {
+      "eyebrow": "Community Notice Board",
+      "title": "Latest announcements & alerts",
+      "subtitle": "Timely updates on drives, schedule changes and neighbourhood initiatives."
+    },
+    "causes": {
+      "eyebrow": "Ongoing Sevas & Causes",
+      "title": "Support a local programme",
+      "subtitle": "Every rupee goes directly towards verified neighbourhood needs with 80G tax receipts."
+    },
+    "events": {
+      "eyebrow": "Events & Gatherings",
+      "title": "Upcoming community calendar",
+      "subtitle": "Join festivals, health camps, lake clean-ups and youth workshops across Bengaluru."
+    },
+    "countdown": {
+      "eyebrow": "Next Major Gathering",
+      "title": "Mark your calendar",
+      "subtitle": "Reserve your free family pass or volunteer slot ahead of time."
+    },
+    "timings": {
+      "eyebrow": "Schedule",
+      "title": "Daily & weekly timings",
+      "subtitle": "Open timings for our community kitchen, study hall, prayer room and helpdesk."
+    },
+    "stats": {
+      "eyebrow": "Community Impact",
+      "title": "Transparency in numbers",
+      "subtitle": "Sample figures showing how a community trust reports reach and participation."
+    },
+    "live": {
+      "eyebrow": "Live & Recordings",
+      "title": "Watch evening prayers & community talks",
+      "subtitle": "Stream our daily evening bhajan, festival broadcasts and civic workshops."
+    },
+    "gallery": {
+      "eyebrow": "Moments",
+      "title": "Glimpses from recent drives",
+      "subtitle": "Highlights from our kitchens, classrooms, health camps and cultural evenings."
+    },
+    "testimonials": {
+      "eyebrow": "Community Voices",
+      "title": "From neighbours, donors & volunteers",
+      "subtitle": "Sample feedback from people who participate in our programmes."
+    },
+    "volunteerCta": {
+      "eyebrow": "Lend a Hand",
+      "title": "Give two hours a weekend to your neighbourhood",
+      "subtitle": "Teachers, doctors, drivers, cooks and organisers — every skill strengthens the community.",
+      "primary": { "label": "Register as a Volunteer", "href": "/volunteer" },
+      "secondary": { "label": "View Upcoming Events", "href": "/events" },
+      "highlights": [
+        "Flexible weekend & weekday shifts",
+        "Orientation provided for first-time volunteers",
+        "Verified volunteer hours certificate for students"
+      ]
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Frequently asked questions",
+      "subtitle": "About 80G tax receipts, volunteering, event passes and trust governance."
+    },
+    "cta": {
+      "title": "Ready to support or participate?",
+      "subtitle": "Donate towards an active cause with instant 80G receipt, or visit our Indiranagar centre.",
+      "primary": { "label": "Donate Now (80G)", "href": "/donate" },
+      "secondary": { "label": "Contact Office", "href": "/contact" }
+    },
+    "team": {
+      "eyebrow": "Governance",
+      "title": "Trustees & programme coordinators",
+      "subtitle": "Sample leadership profiles guiding daily operations and audited reporting."
+    }
+  },
   "pages": {
     "home": {
       "seo": {
-        "title": "Reliable local service in Pune",
-        "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit."
+        "title": "Community Welfare, Seva & Civic Events in Bengaluru",
+        "description": "Sahyog Seva Sangh in Indiranagar, Bengaluru: community notices, upcoming events, 80G causes, daily timings and volunteer opportunities."
       },
       "hero": {
-        "eyebrow": "Serving Pune since 2015",
-        "title": "Reliable local service, done right the first time",
-        "subtitle": "Friendly experts, honest prices and on-time visits. Tell us what you need and we will take it from there.",
-        "primaryCta": { "label": "Book a visit", "href": "/contact" },
-        "secondaryCta": { "label": "Our services", "href": "/services" },
-        "highlights": ["Same-week appointments", "Transparent pricing", "Trained, verified staff"],
+        "eyebrow": "Indiranagar, Bengaluru · Est. 2014",
+        "title": "Together for a kinder, self-reliant neighbourhood",
+        "subtitle": "Daily meals for seniors and workers, evening study support for children, free monthly health camps and open civic gatherings.",
+        "primaryCta": { "label": "Donate (80G)", "href": "/donate" },
+        "secondaryCta": { "label": "Volunteer With Us", "href": "/volunteer" },
+        "highlights": [
+          "100% 80G Tax Exempt",
+          "Audited Annual Reports",
+          "Open 7 Days a Week"
+        ],
+        "noticesHeading": "Pinned Notices & Next Event",
+        "allNoticesLink": { "label": "All events & calendar", "href": "/events" },
         "image": {
-          "src": "/images/placeholder-hero.webp",
-          "alt": "Illustration of our team at work",
+          "src": "/images/hero.webp",
+          "alt": "Community volunteers gathered at Sahyog Seva Sangh hall",
           "width": 1200,
-          "height": 900
+          "height": 800
         }
       },
-      "services": {
-        "eyebrow": "What we do",
-        "title": "Services built around you",
-        "subtitle": "Pick a service to see what is included, or message us for something custom."
-      },
-      "stats": {
-        "title": "Trusted by our neighbours"
-      },
-      "testimonials": {
-        "eyebrow": "Reviews",
-        "title": "What our customers say"
-      },
-      "video": {
-        "eyebrow": "Watch",
-        "title": "See how we work",
-        "subtitle": "A two-minute look behind the scenes."
-      },
-      "faq": {
-        "eyebrow": "FAQ",
-        "title": "Questions, answered"
-      },
-      "cta": {
-        "title": "Ready when you are",
-        "subtitle": "Call, WhatsApp or send a message. We usually reply within an hour on working days.",
-        "primary": { "label": "Contact us", "href": "/contact" },
-        "secondary": { "label": "View services", "href": "/services" }
-      }
+      "sections": [
+        "hero",
+        "notices",
+        "countdown",
+        "causes",
+        "events",
+        "timings",
+        "stats",
+        "live",
+        "testimonials",
+        "volunteerCta",
+        "faq",
+        "cta"
+      ]
     },
     "about": {
       "seo": {
-        "title": "About us",
-        "description": "Meet the team behind Sample Business and learn how we work."
+        "title": "About & History",
+        "description": "The story of Sahyog Seva Sangh, our founding values, trustees and annual transparency commitments."
       },
       "header": {
-        "title": "About Sample Business",
-        "subtitle": "A small, local team that cares about doing the job properly."
+        "title": "About Sahyog Seva Sangh",
+        "subtitle": "Started by 12 Indiranagar families in 2014, now supported by 1,400+ monthly donors and volunteers."
       },
       "story": {
-        "title": "Our story",
+        "title": "From a Sunday breakfast table to a neighbourhood anchor",
         "paragraphs": [
-          "We started in 2015 with one simple promise: turn up on time, explain things clearly and charge a fair price.",
-          "Today our team serves hundreds of homes and businesses across Pune, and most of our new customers come from word of mouth."
+          "Sahyog Seva Sangh began in 2014 when a group of retired teachers, doctors and working professionals in Indiranagar started packing 40 warm breakfasts every Sunday for construction workers and elderly residents.",
+          "Over the last decade, the trust expanded into a permanent community hall on 12th Main Road hosting an evening Vidya Kendra for 120 government-school students, a subsidised daily Annadaan kitchen, and quarterly lake-rejuvenation and health-camp drives.",
+          "We publish our audited statements, 12A/80G certificates and programme impact metrics openly on our Reports page so every supporter knows how funds are used."
         ],
         "image": {
-          "src": "/images/placeholder-about.webp",
-          "alt": "Our team in the office",
-          "width": 1200,
-          "height": 900
+          "src": "/images/about.webp",
+          "alt": "Volunteers collaborating on a community drive",
+          "width": 1000,
+          "height": 750
         }
       },
       "values": {
-        "eyebrow": "How we work",
-        "title": "What you can expect",
+        "eyebrow": "Our Principles",
+        "title": "How we work",
         "items": [
-          { "icon": "clock", "title": "On time", "description": "We confirm a time slot and keep it." },
-          { "icon": "shield-check", "title": "Honest pricing", "description": "Clear quotes before any work starts." },
-          { "icon": "smile", "title": "Friendly team", "description": "Trained, verified and polite staff." }
+          {
+            "icon": "shield-check",
+            "title": "Full Financial Transparency",
+            "description": "Every donation is receipted under Section 80G and audited quarterly by an independent CA firm."
+          },
+          {
+            "icon": "users",
+            "title": "Neighbourhood-Led",
+            "description": "Programmes are planned with local residents, school principals and civic ward committees."
+          },
+          {
+            "icon": "hand-heart",
+            "title": "Dignity First",
+            "description": "Meals, healthcare and scholarships are offered with warmth, privacy and zero bureaucracy."
+          }
         ]
       },
-      "team": {
-        "eyebrow": "Team",
-        "title": "The people you will meet"
-      },
-      "stats": {
-        "title": "In numbers"
-      }
+      "sections": ["story", "values", "stats", "team", "cta"]
     },
-    "services": {
+    "causes": {
       "seo": {
-        "title": "Services",
-        "description": "Explore the services offered by Sample Business in Pune."
+        "title": "Causes & Sevas",
+        "description": "Explore active community causes and sevas in Bengaluru with live funding goals and INR impact tiers."
       },
       "header": {
-        "title": "Our services",
-        "subtitle": "Everything we offer, with clear pricing and no surprises."
+        "title": "Active Causes & Sevas",
+        "subtitle": "Support an ongoing programme with transparent INR targets and 80G tax-exempt receipts."
       },
-      "detail": {
-        "featuresTitle": "What is included",
-        "ctaTitle": "Interested in this service?",
-        "ctaSubtitle": "Call or WhatsApp us and we will help you book a convenient slot."
-      }
+      "sections": ["causeList", "stats", "faq", "cta"]
+    },
+    "donate": {
+      "seo": {
+        "title": "Donate (80G Tax Exempt)",
+        "description": "Make a one-time or monthly contribution in INR to Sahyog Seva Sangh with instant 80G receipt."
+      },
+      "header": {
+        "title": "Make a Contribution",
+        "subtitle": "Choose a cause, select one-time or monthly giving, and generate an instant 80G tax receipt."
+      },
+      "presetsInr": [500, 1500, 3000, 5000],
+      "paymentMethods": [
+        { "id": "upi", "label": "UPI (GPay / PhonePe / BHIM)", "description": "Zero transaction fee · Instant confirmation" },
+        { "id": "card", "label": "Debit / Credit Card", "description": "Visa, Mastercard, RuPay" },
+        { "id": "netbanking", "label": "NetBanking", "description": "All major Indian banks supported" }
+      ]
+    },
+    "events": {
+      "seo": {
+        "title": "Events & Calendar",
+        "description": "Upcoming festivals, medical camps, lake clean-ups and workshops in Bengaluru with online RSVP."
+      },
+      "header": {
+        "title": "Community Events & Calendar",
+        "subtitle": "Switch between list and calendar view to browse upcoming programmes and reserve your pass."
+      },
+      "sections": ["countdown", "eventDirectory", "volunteerCta"]
+    },
+    "timings": {
+      "seo": {
+        "title": "Daily & Weekly Timings",
+        "description": "Darshan, community kitchen, evening study centre, yoga and trust office timings."
+      },
+      "header": {
+        "title": "Programme & Centre Timings",
+        "subtitle": "Plan your visit to our Indiranagar community centre, Annadaan kitchen and prayer hall."
+      },
+      "notice": "On major festival days (Makar Sankranti, Ugadi, Deepavali), morning programmes begin 30 minutes earlier.",
+      "sections": ["timingList", "notices", "cta"]
     },
     "gallery": {
       "seo": {
-        "title": "Gallery",
-        "description": "Photos of our recent work and our workplace."
+        "title": "Photo Gallery",
+        "description": "Snapshots from community kitchens, classrooms, health camps and cultural festivals."
       },
       "header": {
-        "title": "Gallery",
-        "subtitle": "A look at our recent work."
-      }
+        "title": "Community Gallery",
+        "subtitle": "Moments captured across our programmes, drives and neighbourhood celebrations."
+      },
+      "allCategoriesLabel": "All Photos"
+    },
+    "live": {
+      "seo": {
+        "title": "Live Broadcast & Recordings",
+        "description": "Watch live community prayers, cultural events and recorded talks on YouTube."
+      },
+      "header": {
+        "title": "Live Stream & Recordings",
+        "subtitle": "Join our daily evening satsang, festival broadcasts and civic awareness talks from home."
+      },
+      "recordingsTitle": "Recent Recordings",
+      "liveBadgeLabel": "Daily Stream",
+      "scheduleLabel": "Broadcast Schedule"
+    },
+    "volunteer": {
+      "seo": {
+        "title": "Volunteer With Us",
+        "description": "Sign up to volunteer for teaching, kitchen seva, medical camps or neighbourhood drives in Bengaluru."
+      },
+      "header": {
+        "title": "Volunteer Registration",
+        "subtitle": "Share your availability and preferred area of service. Our coordinator responds within 48 hours."
+      },
+      "formTitle": "Tell us how you would like to help",
+      "formSubtitle": "Open to students, working professionals, homemakers and retirees.",
+      "roles": [
+        "Evening Vidya Kendra Tutor",
+        "Annadaan Kitchen & Meal Distribution",
+        "Medical Camp & Health Desk",
+        "Lake Clean-up & Tree Plantation",
+        "Event Hospitality & Crowd Support",
+        "Accounts, Media & Documentation"
+      ],
+      "availabilityOptions": [
+        "Weekends (Saturday / Sunday mornings)",
+        "Weekday Evenings (5:00 PM – 7:30 PM)",
+        "Weekday Mornings (8:00 AM – 12:00 PM)",
+        "Monthly Special Events Only"
+      ],
+      "areas": [
+        "Indiranagar & Domlur",
+        "Halasuru & Ulsoor",
+        "Koramangala",
+        "CV Raman Nagar",
+        "Jayanagar / South Bengaluru",
+        "Other Bengaluru Neighbourhood"
+      ]
+    },
+    "reports": {
+      "seo": {
+        "title": "Reports & Downloads",
+        "description": "Download audited annual reports, 80G & 12A tax certificates and programme impact briefs."
+      },
+      "header": {
+        "title": "Reports & Public Documents",
+        "subtitle": "Audited financials, statutory registrations and annual impact reports for complete accountability."
+      },
+      "downloadLabel": "Download PDF",
+      "allCategoriesLabel": "All Documents",
+      "demoNote": "Sample documents shown for template preview. Replace with real PDF links in data/reports.json."
     },
     "faq": {
       "seo": {
-        "title": "Frequently asked questions",
-        "description": "Answers to common questions about our services, pricing and bookings."
+        "title": "Frequently Asked Questions",
+        "description": "Answers about 80G tax deductions, volunteering, event RSVPs and trust transparency."
       },
       "header": {
-        "title": "Frequently asked questions",
-        "subtitle": "Cannot find your answer? Call or WhatsApp us."
+        "title": "Frequently Asked Questions",
+        "subtitle": "Everything you need to know about donating, volunteering and attending events."
       }
     },
     "contact": {
       "seo": {
-        "title": "Contact us",
-        "description": "Call, WhatsApp, email or visit Sample Business in Pune."
+        "title": "Contact Us",
+        "description": "Visit or call Sahyog Seva Sangh in Indiranagar, Bengaluru."
       },
       "header": {
-        "title": "Contact us",
-        "subtitle": "We usually reply within an hour on working days."
+        "title": "Contact Our Office",
+        "subtitle": "Reach out for institutional CSR partnerships, bulk grain donations, hall bookings or general enquiries."
       },
       "form": {
-        "title": "Send us a message",
-        "subtitle": "Share a few details and we will get back to you."
+        "eyebrow": "Send a Message",
+        "title": "Write to the trust office",
+        "subtitle": "We reply to all messages within one working day."
       },
       "info": {
-        "title": "Reach us directly"
+        "eyebrow": "Visit or Call",
+        "title": "Centre details"
       },
       "map": {
-        "title": "Find us"
+        "eyebrow": "Location",
+        "title": "Find us in Indiranagar"
       }
     }
   },
@@ -259,83 +443,167 @@
     "close": "Close",
     "breadcrumb": "Breadcrumb",
     "menuTitle": "Menu",
-    "toggleTheme": "Toggle dark mode",
-    "callNow": "Call now",
+    "toggleTheme": "Toggle colour theme",
+    "callNow": "Call Office",
     "whatsapp": "WhatsApp",
-    "whatsappAria": "Chat with us on WhatsApp",
-    "email": "Email us",
-    "getDirections": "Get directions",
+    "whatsappAria": "Chat on WhatsApp",
+    "email": "Email",
+    "getDirections": "Get Directions",
     "learnMore": "Learn more",
     "viewAll": "View all",
-    "backToServices": "All services",
+    "backToCauses": "Back to all causes",
+    "backToEvents": "Back to all events",
     "sampleBadge": "Sample",
-    "externalLinkSuffix": "(opens in a new tab)",
+    "externalLinkSuffix": "(opens in new tab)",
     "contactInfo": {
       "phone": "Phone",
       "email": "Email",
       "address": "Address",
-      "hours": "Opening hours",
+      "hours": "Hours",
       "closed": "Closed"
     },
     "days": {
-      "Mo": "Monday",
-      "Tu": "Tuesday",
-      "We": "Wednesday",
-      "Th": "Thursday",
-      "Fr": "Friday",
-      "Sa": "Saturday",
-      "Su": "Sunday"
+      "Mo": "Mon",
+      "Tu": "Tue",
+      "We": "Wed",
+      "Th": "Thu",
+      "Fr": "Fri",
+      "Sa": "Sat",
+      "Su": "Sun"
     },
     "map": {
-      "load": "Show map",
-      "note": "The map is loaded from Google Maps only when you click.",
-      "iframeTitle": "Map showing our location"
+      "load": "Load interactive map",
+      "note": "Map loads from Google Maps when clicked.",
+      "iframeTitle": "Map of Sahyog Seva Sangh, Indiranagar, Bengaluru"
     },
     "video": {
       "play": "Play video"
     },
     "cookie": {
-      "message": "We use only essential cookies and local storage to run this site. Embedded maps and videos load only when you click them.",
-      "accept": "OK",
-      "decline": "Dismiss",
+      "message": "We use essential cookies to keep this site running smoothly.",
+      "accept": "Accept",
+      "decline": "Decline",
       "policyLink": "Privacy policy"
+    },
+    "causes": {
+      "raised": "Raised",
+      "goal": "Goal",
+      "supporters": "supporters",
+      "fundedSuffix": "% funded",
+      "donateButton": "Donate to this cause",
+      "impactTiersTitle": "What your contribution supports",
+      "featuresTitle": "Programme highlights"
+    },
+    "events": {
+      "listView": "List view",
+      "calendarView": "Calendar view",
+      "allCategories": "All events",
+      "freeEntry": "Free entry",
+      "spotsLeft": "spots left",
+      "rsvpButton": "RSVP / Get Pass",
+      "countdownDays": "Days",
+      "countdownHours": "Hours",
+      "countdownMinutes": "Mins",
+      "countdownLiveNow": "Happening soon",
+      "noEventsInMonth": "No scheduled events in this month.",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "donate": {
+      "causeLabel": "Select cause or seva",
+      "generalFundLabel": "General Community Welfare Fund",
+      "frequencyLabel": "Contribution frequency",
+      "oneTimeLabel": "One-time",
+      "monthlyLabel": "Monthly Seva",
+      "amountLabel": "Choose amount (INR)",
+      "customAmountLabel": "Or enter custom amount (₹)",
+      "customAmountPlaceholder": "e.g. 2500",
+      "donorDetailsTitle": "Donor details",
+      "want80gLabel": "I need an 80G tax exemption receipt",
+      "panLabel": "PAN Number (for 80G)",
+      "panPlaceholder": "ABCDE1234F",
+      "panHelper": "Required by Income Tax rules for 80G deduction certificates.",
+      "cityLabel": "City",
+      "cityPlaceholder": "Bengaluru",
+      "paymentMethodLabel": "Payment method (UI preview)",
+      "submitLabel": "Complete Donation",
+      "submittingLabel": "Generating receipt...",
+      "receiptTitle": "80G Donation Receipt (Sample)",
+      "receiptSubtitle": "Thank you for supporting Sahyog Seva Sangh. No real payment was processed in this demo.",
+      "receiptNumberLabel": "Receipt No.",
+      "receiptDateLabel": "Date",
+      "receiptDonorLabel": "Donor Name",
+      "receiptPanLabel": "Donor PAN",
+      "receiptCauseLabel": "Designated Cause",
+      "receiptAmountLabel": "Amount Received",
+      "receiptFrequencyLabel": "Frequency",
+      "receiptOrgUrnLabel": "Trust 80G URN",
+      "printReceiptLabel": "Print / Save Receipt",
+      "donateAgainLabel": "Make another donation",
+      "sampleNotice": "Demo mode: clicking Complete Donation simulates payment and generates a printable 80G receipt preview."
+    },
+    "rsvp": {
+      "title": "Reserve your event pass",
+      "subtitle": "Instant confirmation code shown below — no login required.",
+      "seatsLabel": "Number of passes",
+      "totalLabel": "Total contribution",
+      "notesLabel": "Special requests (optional)",
+      "notesPlaceholder": "Wheelchair access, senior citizen seating, dietary note...",
+      "submitLabel": "Confirm RSVP",
+      "submittingLabel": "Confirming...",
+      "successTitle": "Pass Confirmed!",
+      "successMessage": "Please show your pass reference at the venue welcome desk.",
+      "passLabel": "Pass Reference"
+    },
+    "volunteer": {
+      "areaLabel": "Preferred Bengaluru area",
+      "roleLabel": "Area of service",
+      "availabilityLabel": "Availability",
+      "submitLabel": "Submit Volunteer Application",
+      "submittingLabel": "Submitting...",
+      "successTitle": "Thank you for stepping forward!",
+      "successMessage": "Our volunteer coordinator will call or WhatsApp you within 48 hours for orientation.",
+      "refLabel": "Application Reference"
     },
     "form": {
       "labels": {
-        "name": "Your name",
-        "phone": "Phone number",
-        "email": "Email",
-        "service": "Service",
-        "message": "How can we help?",
-        "consent": "I agree to be contacted about my enquiry and accept the privacy policy."
+        "name": "Full Name",
+        "phone": "Mobile Number",
+        "email": "Email Address",
+        "service": "Enquiry Topic",
+        "message": "Message",
+        "consent": "I agree to be contacted by the trust office regarding this request."
       },
       "placeholders": {
-        "name": "Full name",
-        "phone": "+91 98765 43210",
+        "name": "e.g. Ananya Deshmukh",
+        "phone": "+91 98450 00000",
         "email": "you@example.com",
-        "message": "Tell us a little about what you need"
+        "message": "Share details about your query, CSR proposal or grain donation..."
       },
-      "optional": "optional",
-      "selectService": "Not sure yet",
-      "submit": "Send message",
-      "submitting": "Sending…",
-      "successTitle": "Thank you!",
-      "successMessage": "Your message has been received. We will get back to you shortly.",
-      "errorMessage": "Something went wrong. Please try again, or call or WhatsApp us.",
+      "optional": "Optional",
+      "selectService": "Select a topic",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "successTitle": "Message received",
+      "successMessage": "Thank you for writing to us. Our Indiranagar office will respond within one working day.",
+      "errorMessage": "Something went wrong. Please try again or call our office directly.",
       "errors": {
-        "required": "This field is required.",
-        "invalidEmail": "Please enter a valid email address.",
-        "invalidPhone": "Please enter a valid phone number.",
-        "tooShort": "This is too short.",
-        "tooLong": "This is too long.",
-        "consent": "Please accept to continue."
+        "required": "This field is required",
+        "invalidEmail": "Please enter a valid email address",
+        "invalidPhone": "Please enter a valid 10-digit or +91 phone number",
+        "invalidPan": "Enter a valid 10-character PAN (e.g. ABCDE1234F)",
+        "invalidAmount": "Minimum contribution is ₹100",
+        "tooShort": "Please enter a little more detail",
+        "tooLong": "Too long",
+        "consent": "Please tick the consent box to continue"
       }
     },
     "footer": {
       "contact": "Contact",
       "legal": "Legal",
       "followUs": "Follow us",
-      "gstin": "GSTIN"
+      "gstin": "GSTIN",
+      "registration": "Trust Reg."
     },
     "legal": {
       "lastUpdated": "Last updated"
@@ -343,8 +611,8 @@
     "notFound": {
       "code": "404",
       "title": "Page not found",
-      "message": "The page you are looking for does not exist or has moved.",
-      "cta": "Back to home"
+      "message": "The page you are looking for may have moved. Browse our active causes or upcoming events below.",
+      "cta": "Return Home"
     }
   }
 }

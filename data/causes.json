@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "annadaan-daily-kitchen",
+    "title": "Annadaan Daily Community Kitchen",
+    "category": "Food Security",
+    "summary": "Serving 450 fresh, hot, nutritious midday meals every day to seniors, patients' families and daily-wage workers.",
+    "description": [
+      "Our Indiranagar community kitchen prepares wholesome South Indian meals every morning using locally sourced grains, lentils and seasonal vegetables.",
+      "Meals are served at no cost to senior citizens living alone, hospital attendants near government clinics, and daily-wage workers."
+    ],
+    "icon": "utensils",
+    "image": {
+      "src": "/images/causes/annadaan.webp",
+      "alt": "Annadaan daily community kitchen illustration",
+      "width": 900,
+      "height": 600
+    },
+    "goalInr": 600000,
+    "raisedInr": 438500,
+    "supportersCount": 312,
+    "impactTiers": [
+      { "amountInr": 500, "label": "Sponsors 10 hot midday meals" },
+      { "amountInr": 1500, "label": "Sponsors 30 meals for a full day" },
+      { "amountInr": 5000, "label": "Supports a week of staple groceries" }
+    ],
+    "features": [
+      "FSSAI-compliant hygienic kitchen",
+      "Zero food waste — surplus shared with night shelters",
+      "Monthly grain & oil audit published"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "vidya-kendra-evening-school",
+    "title": "Vidya Kendra Evening Learning Centre",
+    "category": "Education",
+    "summary": "After-school tutoring, Kannada & English literacy, science kits and exam prep for 120 first-generation learners.",
+    "description": [
+      "Every weekday evening from 5:00 PM to 7:00 PM, volunteer teachers and retired professors mentor children from nearby government schools.",
+      "Students receive textbooks, solar study lamps, stationery kits and nutritious evening snacks."
+    ],
+    "icon": "book-open",
+    "image": {
+      "src": "/images/causes/vidya.webp",
+      "alt": "Vidya Kendra evening learning centre illustration",
+      "width": 900,
+      "height": 600
+    },
+    "goalInr": 450000,
+    "raisedInr": 315000,
+    "supportersCount": 198,
+    "impactTiers": [
+      { "amountInr": 500, "label": "Provides 1 student's annual stationery kit" },
+      { "amountInr": 1500, "label": "Funds a month of evening snacks for 15 kids" },
+      { "amountInr": 3000, "label": "Sponsors 1 student's full-year tuition & books" }
+    ],
+    "features": [
+      "1:8 mentor-to-student ratio",
+      "Dedicated Class 10 SSLC board exam coaching",
+      "Parent-teacher progress meets every quarter"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "arogya-mobile-health-camps",
+    "title": "Arogya Neighbourhood Health Camps",
+    "category": "Healthcare",
+    "summary": "Monthly doctor consultations, diabetes & BP screening, cataract referrals and free generic medicines.",
+    "description": [
+      "Partnering with volunteer physicians and local diagnostic labs, we conduct two full-day health camps every month in East Bengaluru wards.",
+      "Patients needing cataract surgery or specialist care are assisted with hospital referrals and follow-up transport."
+    ],
+    "icon": "stethoscope",
+    "image": {
+      "src": "/images/causes/arogya.webp",
+      "alt": "Arogya neighbourhood health camp illustration",
+      "width": 900,
+      "height": 600
+    },
+    "goalInr": 350000,
+    "raisedInr": 245000,
+    "supportersCount": 145,
+    "impactTiers": [
+      { "amountInr": 500, "label": "Covers screening & medicines for 2 patients" },
+      { "amountInr": 1500, "label": "Provides 5 pairs of prescription reading glasses" },
+      { "amountInr": 5000, "label": "Co-sponsors 1 complete cataract surgery" }
+    ],
+    "features": [
+      "General physician, ophthalmology & dental desks",
+      "30-day essential medicine supply included",
+      "Digital health cards for repeat follow-ups"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "green-lake-tree-stewardship",
+    "title": "Urban Lake & Native Tree Stewardship",
+    "category": "Environment",
+    "summary": "Weekend lake-bund clean-ups, native sapling groves and rainwater harvesting pits across Bengaluru wards.",
+    "description": [
+      "Our citizen volunteers adopt neighbourhood parks and lake perimeters, planting hardy native species such as Honge, Neem and Champaca.",
+      "Funds support sapling guards, compost, watering tankers during summer and biodegradable waste bins."
+    ],
+    "icon": "trees",
+    "image": {
+      "src": "/images/causes/green.webp",
+      "alt": "Urban lake and tree stewardship illustration",
+      "width": 900,
+      "height": 600
+    },
+    "goalInr": 250000,
+    "raisedInr": 162000,
+    "supportersCount": 114,
+    "impactTiers": [
+      { "amountInr": 500, "label": "Plants & guards 2 native saplings" },
+      { "amountInr": 1500, "label": "Funds 1 month of summer sapling watering" },
+      { "amountInr": 3000, "label": "Supports 1 weekend lake clean-up toolkit" }
+    ],
+    "features": [
+      "92% 2-year sapling survival rate",
+      "Zero single-use plastic at all drives",
+      "Geo-tagged tree census updated quarterly"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "goshala-stray-animal-care",
+    "title": "Community Animal & Goshala Care",
+    "category": "Animal Welfare",
+    "summary": "Fodder, shelter and veterinary first-aid for rescued cows and neighbourhood stray dogs.",
+    "description": [
+      "Supports green fodder and mineral supplements for rescued cattle at our partner outskirts shelter, alongside anti-rabies vaccination and ABC drives in Indiranagar."
+    ],
+    "icon": "paw-print",
+    "image": {
+      "src": "/images/causes/cow-shelter.webp",
+      "alt": "Community animal and goshala care illustration",
+      "width": 900,
+      "height": 600
+    },
+    "goalInr": 300000,
+    "raisedInr": 180000,
+    "supportersCount": 96,
+    "impactTiers": [
+      { "amountInr": 500, "label": "Provides 1 day of green fodder for 5 cows" },
+      { "amountInr": 1500, "label": "Covers 3 stray dog vaccinations & collars" }
+    ],
+    "features": [
+      "24x7 local rescue helpline coordination",
+      "Weekly veterinary check-ups"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "heritage-hall-preservation",
+    "title": "Heritage Hall & Library Maintenance",
+    "category": "Heritage & Culture",
+    "summary": "Upkeep of our 200-seat community hall, free reading room and classical music & craft workshops.",
+    "description": [
+      "Keeps our community library, senior citizens' reading room and cultural auditorium accessible to local artists, student groups and resident associations at nominal cost."
+    ],
+    "icon": "building",
+    "image": {
+      "src": "/images/causes/heritage.webp",
+      "alt": "Heritage hall and library preservation illustration",
+      "width": 900,
+      "height": 600
+    },
+    "goalInr": 400000,
+    "raisedInr": 290000,
+    "supportersCount": 130,
+    "impactTiers": [
+      { "amountInr": 1000, "label": "Adds 5 new Kannada & English library books" },
+      { "amountInr": 3000, "label": "Sponsors 1 weekend classical music workshop" }
+    ],
+    "features": [
+      "Solar-powered lighting & acoustic hall",
+      "Over 3,200 books in the free reading room"
+    ],
+    "featured": false
+  }
+]

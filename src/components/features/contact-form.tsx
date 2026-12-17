@@ -1,6 +1,5 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -8,13 +7,10 @@ import { useForm } from "react-hook-form";
 
 import { CheckboxField, SelectField, TextareaField, TextField } from "@/components/forms/fields";
 import { Button } from "@/components/ui/button";
+import type { ContactFormInput, ContactFormValues } from "@/lib/form-schemas";
 import { submitForm } from "@/lib/forms";
-import {
-  contactFormSchema,
-  type ContactFormInput,
-  type ContactFormValues,
-  type UiStrings,
-} from "@/lib/schema";
+import { lazyZodResolver } from "@/lib/lazy-resolver";
+import type { UiStrings } from "@/lib/schema";
 
 type ContactFormProps = {
   copy: UiStrings["form"];
@@ -38,7 +34,7 @@ const DEFAULTS: ContactFormInput = {
 export function ContactForm({ copy, privacy, services, endpoint }: ContactFormProps) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const form = useForm<ContactFormInput, unknown, ContactFormValues>({
-    resolver: zodResolver(contactFormSchema),
+    resolver: lazyZodResolver<ContactFormInput, ContactFormValues>("contact"),
     defaultValues: DEFAULTS,
     mode: "onTouched",
   });

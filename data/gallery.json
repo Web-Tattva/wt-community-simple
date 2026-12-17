@@ -1,8 +1,34 @@
 [
-  { "src": "/images/placeholder-gallery-1.webp", "alt": "Sample photo 1", "width": 1200, "height": 900, "caption": "Recent project" },
-  { "src": "/images/placeholder-gallery-2.webp", "alt": "Sample photo 2", "width": 1200, "height": 900, "caption": "Our workspace" },
-  { "src": "/images/placeholder-gallery-3.webp", "alt": "Sample photo 3", "width": 1200, "height": 900, "caption": "Team at work" },
-  { "src": "/images/placeholder-gallery-4.webp", "alt": "Sample photo 4", "width": 1200, "height": 900, "caption": "Before and after" },
-  { "src": "/images/placeholder-gallery-5.webp", "alt": "Sample photo 5", "width": 1200, "height": 900, "caption": "Happy customer" },
-  { "src": "/images/placeholder-gallery-6.webp", "alt": "Sample photo 6", "width": 1200, "height": 900, "caption": "Quality check" }
+  {
+    "src": "/images/gallery/gallery-1.webp",
+    "alt": "Deepavali and Sankranti community lamp lighting",
+    "width": 900,
+    "height": 600,
+    "category": "Festivals",
+    "caption": "Neighbourhood lamp lighting and cultural evening at Indiranagar Hall"
+  },
+  {
+    "src": "/images/gallery/gallery-2.webp",
+    "alt": "Vidya Kendra evening learning session",
+    "width": 900,
+    "height": 600,
+    "category": "Education",
+    "caption": "Students working on science models during Saturday workshop"
+  },
+  {
+    "src": "/images/gallery/gallery-3.webp",
+    "alt": "Annadaan community kitchen volunteers",
+    "width": 900,
+    "height": 600,
+    "category": "Annadaan",
+    "caption": "Morning kitchen team preparing 450 midday meals"
+  },
+  {
+    "src": "/images/gallery/gallery-4.webp",
+    "alt": "Morning community yoga and lake drive",
+    "width": 900,
+    "height": 600,
+    "category": "Environment",
+    "caption": "Weekend park yoga and native sapling care"
+  }
 ]

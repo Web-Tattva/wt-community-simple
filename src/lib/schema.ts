@@ -1,17 +1,15 @@
 /**
- * zod schemas for every content file (content/*.json, data/*.json) and for form input.
+ * zod schemas for every content file (content/*.json, data/*.json).
  *
- * - Objects are strict: an unknown or misspelled key is an error, not silently ignored.
+ * - Objects are strict: an unknown or misspelled key is an error.
  * - `pnpm validate` (scripts/validate-content.ts) runs these plus cross-file checks.
  * - src/lib/data.ts parses with these too, so `pnpm build` fails on invalid content.
- *
- * This file is imported by client components (contact form), so keep it free of
- * heavy imports: only zod and plain string lists.
  */
 import { z } from "zod";
 
 import { ICON_NAMES } from "@/components/primitives/icon-names";
 import { BUSINESS_CATEGORIES } from "@/lib/seo/categories";
+import { COLOR_PRESET_NAMES } from "@/theme/presets";
 
 /* -------------------------------------------------------------------------- */
 /* Building blocks                                                            */
@@ -19,13 +17,11 @@ import { BUSINESS_CATEGORIES } from "@/lib/seo/categories";
 
 export const text = z.string().trim().min(1, "Must not be empty");
 
-/** Internal path ("/about"), in-page anchor ("#contact"), or absolute http(s)/mailto/tel URL. */
 export const href = text.refine(
   (v) => /^(\/(?!\/)|#|https?:\/\/|mailto:|tel:)/.test(v),
   "Must start with '/', '#', 'https://', 'http://', 'mailto:' or 'tel:'",
 );
 
-/** Image path in /public (starts with "/") or an absolute https URL. */
 export const imageSrc = text.refine(
   (v) => /^(\/(?!\/)|https:\/\/)/.test(v),
   "Must be a /public path (starting with '/') or an https:// URL",
@@ -39,7 +35,6 @@ const time24 = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use 24h HH:MM, e.g
 
 export const DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] as const;
 export const daySchema = z.enum(DAYS);
-
 export const iconName = z.enum(ICON_NAMES);
 
 export const SOCIAL_PLATFORMS = [
@@ -62,10 +57,9 @@ export const linkSchema = z.strictObject({
 
 export const imageSchema = z.strictObject({
   src: imageSrc,
-  alt: z.string().trim(), // "" is allowed for purely decorative images
+  alt: z.string().trim(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  /** Optional tiny base64 placeholder. If omitted, a neutral shimmer is used. */
   blurDataURL: z.string().startsWith("data:image/").optional(),
 });
 
@@ -86,14 +80,48 @@ const pageHeaderSchema = z.strictObject({
 });
 
 /* -------------------------------------------------------------------------- */
+/* Section keys (used by SectionList in src/components/sections/registry.tsx) */
+/* -------------------------------------------------------------------------- */
+
+export const SHARED_SECTION_KEYS = [
+  "notices",
+  "causes",
+  "events",
+  "countdown",
+  "timings",
+  "stats",
+  "live",
+  "gallery",
+  "testimonials",
+  "volunteerCta",
+  "faq",
+  "cta",
+  "team",
+] as const;
+
+export type SharedSectionKey = (typeof SHARED_SECTION_KEYS)[number];
+
+export const PAGE_SECTION_KEYS = {
+  home: ["hero", ...SHARED_SECTION_KEYS] as const,
+  about: ["story", "values", ...SHARED_SECTION_KEYS] as const,
+  causes: ["causeList", ...SHARED_SECTION_KEYS] as const,
+  events: ["eventDirectory", ...SHARED_SECTION_KEYS] as const,
+  timings: ["timingList", ...SHARED_SECTION_KEYS] as const,
+} as const;
+
+function sectionOrder<K extends string>(keys: readonly [K, ...K[]]) {
+  return z.array(z.enum(keys)).min(1);
+}
+
+/* -------------------------------------------------------------------------- */
 /* content/site.json                                                          */
 /* -------------------------------------------------------------------------- */
 
 const addressSchema = z.strictObject({
   street: text,
-  locality: z.string().trim(), // area / neighbourhood, may be ""
+  locality: z.string().trim(),
   city: text,
-  region: text, // state / province
+  region: text,
   postalCode: text,
   country: text,
   countryCode: z.string().regex(/^[A-Z]{2}$/, "ISO 3166-1 alpha-2, e.g. IN"),
@@ -121,7 +149,8 @@ const uiSchema = z.strictObject({
   getDirections: text,
   learnMore: text,
   viewAll: text,
-  backToServices: text,
+  backToCauses: text,
+  backToEvents: text,
   sampleBadge: text,
   externalLinkSuffix: text,
   contactInfo: z.strictObject({
@@ -154,6 +183,86 @@ const uiSchema = z.strictObject({
     decline: text,
     policyLink: text,
   }),
+  causes: z.strictObject({
+    raised: text,
+    goal: text,
+    supporters: text,
+    fundedSuffix: text,
+    donateButton: text,
+    impactTiersTitle: text,
+    featuresTitle: text,
+  }),
+  events: z.strictObject({
+    listView: text,
+    calendarView: text,
+    allCategories: text,
+    freeEntry: text,
+    spotsLeft: text,
+    rsvpButton: text,
+    countdownDays: text,
+    countdownHours: text,
+    countdownMinutes: text,
+    countdownLiveNow: text,
+    noEventsInMonth: text,
+    prevMonth: text,
+    nextMonth: text,
+  }),
+  donate: z.strictObject({
+    causeLabel: text,
+    generalFundLabel: text,
+    frequencyLabel: text,
+    oneTimeLabel: text,
+    monthlyLabel: text,
+    amountLabel: text,
+    customAmountLabel: text,
+    customAmountPlaceholder: text,
+    donorDetailsTitle: text,
+    want80gLabel: text,
+    panLabel: text,
+    panPlaceholder: text,
+    panHelper: text,
+    cityLabel: text,
+    cityPlaceholder: text,
+    paymentMethodLabel: text,
+    submitLabel: text,
+    submittingLabel: text,
+    receiptTitle: text,
+    receiptSubtitle: text,
+    receiptNumberLabel: text,
+    receiptDateLabel: text,
+    receiptDonorLabel: text,
+    receiptPanLabel: text,
+    receiptCauseLabel: text,
+    receiptAmountLabel: text,
+    receiptFrequencyLabel: text,
+    receiptOrgUrnLabel: text,
+    printReceiptLabel: text,
+    donateAgainLabel: text,
+    sampleNotice: text,
+  }),
+  rsvp: z.strictObject({
+    title: text,
+    subtitle: text,
+    seatsLabel: text,
+    totalLabel: text,
+    notesLabel: text,
+    notesPlaceholder: text,
+    submitLabel: text,
+    submittingLabel: text,
+    successTitle: text,
+    successMessage: text,
+    passLabel: text,
+  }),
+  volunteer: z.strictObject({
+    areaLabel: text,
+    roleLabel: text,
+    availabilityLabel: text,
+    submitLabel: text,
+    submittingLabel: text,
+    successTitle: text,
+    successMessage: text,
+    refLabel: text,
+  }),
   form: z.strictObject({
     labels: z.strictObject({
       name: text,
@@ -180,6 +289,8 @@ const uiSchema = z.strictObject({
       required: text,
       invalidEmail: text,
       invalidPhone: text,
+      invalidPan: text,
+      invalidAmount: text,
       tooShort: text,
       tooLong: text,
       consent: text,
@@ -190,6 +301,7 @@ const uiSchema = z.strictObject({
     legal: text,
     followUs: text,
     gstin: text,
+    registration: text,
   }),
   legal: z.strictObject({
     lastUpdated: text,
@@ -202,6 +314,34 @@ const uiSchema = z.strictObject({
   }),
 });
 
+const blocksSchema = z.strictObject({
+  notices: sectionCopySchema,
+  causes: sectionCopySchema,
+  events: sectionCopySchema,
+  countdown: sectionCopySchema,
+  timings: sectionCopySchema,
+  stats: sectionCopySchema,
+  live: sectionCopySchema,
+  gallery: sectionCopySchema,
+  testimonials: sectionCopySchema,
+  volunteerCta: z.strictObject({
+    eyebrow: text.optional(),
+    title: text,
+    subtitle: text,
+    primary: linkSchema,
+    secondary: linkSchema.optional(),
+    highlights: z.array(text).max(4),
+  }),
+  faq: sectionCopySchema,
+  cta: z.strictObject({
+    title: text,
+    subtitle: text.optional(),
+    primary: linkSchema,
+    secondary: linkSchema.optional(),
+  }),
+  team: sectionCopySchema,
+});
+
 const pagesSchema = z.strictObject({
   home: z.strictObject({
     seo: pageSeoSchema,
@@ -212,19 +352,11 @@ const pagesSchema = z.strictObject({
       primaryCta: linkSchema,
       secondaryCta: linkSchema.optional(),
       highlights: z.array(text).max(4),
+      noticesHeading: text,
+      allNoticesLink: linkSchema,
       image: imageSchema.optional(),
     }),
-    services: sectionCopySchema,
-    stats: sectionCopySchema,
-    testimonials: sectionCopySchema,
-    video: sectionCopySchema,
-    faq: sectionCopySchema,
-    cta: z.strictObject({
-      title: text,
-      subtitle: text.optional(),
-      primary: linkSchema,
-      secondary: linkSchema.optional(),
-    }),
+    sections: sectionOrder(PAGE_SECTION_KEYS.home),
   }),
   about: z.strictObject({
     seo: pageSeoSchema,
@@ -239,21 +371,63 @@ const pagesSchema = z.strictObject({
         .array(z.strictObject({ icon: iconName, title: text, description: text }))
         .max(6),
     }),
-    team: sectionCopySchema,
-    stats: sectionCopySchema,
+    sections: sectionOrder(PAGE_SECTION_KEYS.about),
   }),
-  services: z.strictObject({
+  causes: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
-    detail: z.strictObject({
-      featuresTitle: text,
-      ctaTitle: text,
-      ctaSubtitle: text.optional(),
-    }),
+    sections: sectionOrder(PAGE_SECTION_KEYS.causes),
+  }),
+  donate: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    presetsInr: z.array(z.number().int().positive()).min(3).max(6),
+    paymentMethods: z.array(
+      z.strictObject({
+        id: z.enum(["upi", "card", "netbanking"]),
+        label: text,
+        description: text,
+      }),
+    ).min(1),
+  }),
+  events: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    sections: sectionOrder(PAGE_SECTION_KEYS.events),
+  }),
+  timings: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    notice: text.optional(),
+    sections: sectionOrder(PAGE_SECTION_KEYS.timings),
   }),
   gallery: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    allCategoriesLabel: text,
+  }),
+  live: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    recordingsTitle: text,
+    liveBadgeLabel: text,
+    scheduleLabel: text,
+  }),
+  volunteer: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    formTitle: text,
+    formSubtitle: text,
+    roles: z.array(text).min(1),
+    availabilityOptions: z.array(text).min(1),
+    areas: z.array(text).min(1),
+  }),
+  reports: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    downloadLabel: text,
+    allCategoriesLabel: text,
+    demoNote: text,
   }),
   faq: z.strictObject({
     seo: pageSeoSchema,
@@ -269,11 +443,9 @@ const pagesSchema = z.strictObject({
 });
 
 export const siteSchema = z.strictObject({
-  /** Canonical production origin, no trailing slash. Used for canonical URLs, sitemap, OG. */
   url: z
     .url({ protocol: /^https?$/ })
     .refine((v) => !v.endsWith("/"), "No trailing slash, e.g. https://example.com"),
-  /** BCP 47 locale for <html lang> and Open Graph, e.g. en-IN. */
   locale: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/, "e.g. en or en-IN"),
   business: z.strictObject({
     name: text,
@@ -281,20 +453,16 @@ export const siteSchema = z.strictObject({
     tagline: text,
     description: text.max(500),
     category: z.enum(BUSINESS_CATEGORIES),
-    /** Optional schema.org type override, e.g. "Dentist". Wins over the category mapping. */
     schemaType: text.optional(),
     foundedYear: z.number().int().min(1800).max(2100).optional(),
-    /** schema.org priceRange, e.g. "₹₹" */
     priceRange: text.optional(),
-    /** Optional logo. If omitted, the business name is shown as text. */
+    registrationNo: text.optional(),
+    pan80g: text.optional(),
     logo: imageSchema.optional(),
   }),
   contact: z.strictObject({
-    /** Display format, e.g. "+91 98765 43210". tel: link is derived from it. */
     phone: text.regex(/^\+?[\d\s\-()]{7,20}$/, "Digits, spaces, +, -, ( ) only"),
-    /** Digits only with country code, no +, e.g. 919876543210. */
     whatsapp: z.string().regex(/^\d{8,15}$/, "Digits only incl. country code, no +"),
-    /** Prefilled WhatsApp message. {name} is replaced with the business name. */
     whatsappMessage: text,
     email: z.email(),
     address: addressSchema,
@@ -303,7 +471,6 @@ export const siteSchema = z.strictObject({
       lng: z.number().min(-180).max(180),
     }),
     hours: z.array(hoursSchema),
-    /** Optional free text under the hours, e.g. "Open on public holidays by appointment". */
     hoursNote: text.optional(),
   }),
   social: z.array(
@@ -313,15 +480,6 @@ export const siteSchema = z.strictObject({
       label: text,
     }),
   ),
-  youtube: z.strictObject({
-    channelUrl: z.url({ protocol: /^https$/ }).optional(),
-    /** 11-character YouTube video id shown on the home page. Omit to hide the video section. */
-    featuredVideoId: z
-      .string()
-      .regex(/^[\w-]{11}$/, "11-character YouTube video id")
-      .optional(),
-    featuredVideoTitle: text.optional(),
-  }),
   nav: z.strictObject({
     main: z.array(linkSchema).min(1).max(8),
     cta: linkSchema,
@@ -329,11 +487,9 @@ export const siteSchema = z.strictObject({
   footer: z.strictObject({
     about: text,
     columns: z.array(z.strictObject({ title: text, links: z.array(linkSchema).min(1) })).max(3),
-    /** {year} and {name} are replaced at build time. */
     copyright: text,
   }),
   seo: z.strictObject({
-    /** Must contain %s, e.g. "%s | Business Name". */
     titleTemplate: text.refine((v) => v.includes("%s"), "Must contain %s"),
     defaultTitle: text,
     description: text.max(300),
@@ -342,7 +498,6 @@ export const siteSchema = z.strictObject({
       .string()
       .regex(/^@\w{1,15}$/, "e.g. @business")
       .optional(),
-    /** true = ask search engines not to index (demo / staging sites). */
     noindex: z.boolean(),
   }),
   compliance: z.strictObject({
@@ -354,7 +509,6 @@ export const siteSchema = z.strictObject({
       shipping: z.boolean(),
     }),
     legalLastUpdated: z.iso.date(),
-    /** City/state whose courts have jurisdiction, used in the terms page. */
     jurisdiction: text,
     gstin: text.optional(),
     grievanceOfficer: z
@@ -365,7 +519,6 @@ export const siteSchema = z.strictObject({
       .optional(),
   }),
   features: z.strictObject({
-    /** Lite mode: disables smooth scroll and reveal animations (for low-end/fast sites). */
     lite: z.boolean(),
     smoothScroll: z.boolean(),
     whatsappButton: z.boolean(),
@@ -373,6 +526,7 @@ export const siteSchema = z.strictObject({
     themeToggle: z.boolean(),
   }),
   theme: z.strictObject({
+    colorPreset: z.enum(COLOR_PRESET_NAMES),
     defaultMode: z.enum(["light", "dark", "system"]),
   }),
   demoBadge: z.strictObject({
@@ -381,12 +535,9 @@ export const siteSchema = z.strictObject({
     href: z.url({ protocol: /^https$/ }),
   }),
   forms: z.strictObject({
-    /**
-     * Optional HTTPS endpoint that receives contact form JSON via POST
-     * (e.g. a form service). Empty = stub mode: nothing is sent.
-     */
     endpoint: z.union([z.literal(""), z.url({ protocol: /^https$/ })]),
   }),
+  blocks: blocksSchema,
   pages: pagesSchema,
   ui: uiSchema,
 });
@@ -403,21 +554,100 @@ export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number];
 /* data/*.json                                                                */
 /* -------------------------------------------------------------------------- */
 
-/** `sample: true` marks placeholder content that must be replaced before a site goes live. */
 const sample = z.boolean();
 
-export const serviceSchema = z.strictObject({
+export const noticeSchema = z.strictObject({
+  id: text,
+  title: text,
+  date: z.iso.date(),
+  category: text,
+  summary: text.max(220),
+  urgent: z.boolean(),
+  href: href.optional(),
+});
+
+export const causeSchema = z.strictObject({
   slug,
   title: text,
+  category: text,
   summary: text.max(200),
   description: z.array(text).min(1),
   icon: iconName,
   image: imageSchema.optional(),
+  goalInr: z.number().int().positive(),
+  raisedInr: z.number().int().nonnegative(),
+  supportersCount: z.number().int().nonnegative(),
+  impactTiers: z.array(
+    z.strictObject({
+      amountInr: z.number().int().positive(),
+      label: text,
+    }),
+  ),
   features: z.array(text),
-  /** Display string, e.g. "From ₹999". Omit to hide. */
-  price: text.optional(),
   featured: z.boolean(),
   seo: pageSeoSchema.optional(),
+});
+
+export const eventSchema = z.strictObject({
+  slug,
+  title: text,
+  category: text,
+  date: z.iso.date(),
+  time: text,
+  endTime: text.optional(),
+  venue: text,
+  summary: text.max(220),
+  description: z.array(text).min(1),
+  image: imageSchema.optional(),
+  entryFeeInr: z.number().int().nonnegative(),
+  capacity: z.number().int().positive(),
+  spotsLeft: z.number().int().nonnegative(),
+  featured: z.boolean(),
+  rsvpEnabled: z.boolean(),
+  seo: pageSeoSchema.optional(),
+});
+
+export const timingItemSchema = z.strictObject({
+  id: text,
+  group: text,
+  title: text,
+  time: text,
+  days: text,
+  location: text,
+  notes: text.optional(),
+});
+
+export const reportSchema = z.strictObject({
+  id: text,
+  title: text,
+  year: text,
+  category: text,
+  summary: text.max(240),
+  fileSize: text,
+  fileType: text,
+  publishedDate: z.iso.date(),
+  sample,
+});
+
+export const liveStreamSchema = z.strictObject({
+  featured: z.strictObject({
+    videoId: z.string().regex(/^[\w-]{11}$/, "11-character YouTube video id"),
+    title: text,
+    status: z.enum(["live", "scheduled", "replay"]),
+    scheduleText: text,
+    description: text,
+    poster: imageSchema.optional(),
+  }),
+  recordings: z.array(
+    z.strictObject({
+      id: text,
+      videoId: z.string().regex(/^[\w-]{11}$/, "11-character YouTube video id"),
+      title: text,
+      date: z.iso.date(),
+      duration: text,
+      category: text,
+    }),
+  ),
 });
 
 export const teamMemberSchema = z.strictObject({
@@ -442,23 +672,34 @@ export const faqSchema = z.strictObject({
 });
 
 export const galleryItemSchema = imageSchema.extend({
+  category: text,
   caption: text.optional(),
 });
 
 export const statSchema = z.strictObject({
   value: text,
   label: text,
+  note: text.optional(),
   sample,
 });
 
-export const servicesSchema = z.array(serviceSchema);
+export const noticesSchema = z.array(noticeSchema);
+export const causesSchema = z.array(causeSchema);
+export const eventsSchema = z.array(eventSchema);
+export const timingsSchema = z.array(timingItemSchema);
+export const reportsSchema = z.array(reportSchema);
 export const teamSchema = z.array(teamMemberSchema);
 export const testimonialsSchema = z.array(testimonialSchema);
 export const faqsSchema = z.array(faqSchema);
 export const gallerySchema = z.array(galleryItemSchema);
 export const statsSchema = z.array(statSchema);
 
-export type Service = z.infer<typeof serviceSchema>;
+export type Notice = z.infer<typeof noticeSchema>;
+export type Cause = z.infer<typeof causeSchema>;
+export type CommunityEvent = z.infer<typeof eventSchema>;
+export type TimingItem = z.infer<typeof timingItemSchema>;
+export type ReportItem = z.infer<typeof reportSchema>;
+export type LiveStreamData = z.infer<typeof liveStreamSchema>;
 export type TeamMember = z.infer<typeof teamMemberSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 export type Faq = z.infer<typeof faqSchema>;
@@ -500,35 +741,3 @@ export const legalSchema = z.strictObject({
 
 export type Legal = z.infer<typeof legalSchema>;
 export type LegalPage = Legal["pages"][number];
-
-/* -------------------------------------------------------------------------- */
-/* Forms                                                                      */
-/* -------------------------------------------------------------------------- */
-
-/**
- * Error messages are codes (keys of ui.form.errors in site.json), not text,
- * so the same schema works on client and server and copy stays in JSON.
- */
-export type FormErrorCode = keyof UiStrings["form"]["errors"];
-const err = (code: FormErrorCode) => ({ error: code });
-
-export const contactFormSchema = z.object({
-  name: z.string().trim().min(1, err("required")).min(2, err("tooShort")).max(80, err("tooLong")),
-  phone: z
-    .string()
-    .trim()
-    .min(1, err("required"))
-    .regex(/^\+?[\d\s\-()]{7,20}$/, err("invalidPhone")),
-  email: z.union([z.literal(""), z.email(err("invalidEmail")).max(120, err("tooLong"))]),
-  service: z.string().max(120, err("tooLong")),
-  message: z.string().trim().min(1, err("required")).min(10, err("tooShort")).max(2000, err("tooLong")),
-  consent: z.boolean().refine((v) => v, err("consent")),
-  /** Honeypot: real users never fill this hidden field. */
-  company: z.string().max(0).optional(),
-});
-
-export type ContactFormInput = z.input<typeof contactFormSchema>;
-export type ContactFormValues = z.output<typeof contactFormSchema>;
-
-export type FormKind = "contact";
-export type SubmitFormResult = { ok: true } | { ok: false; error: "invalid" | "network" };

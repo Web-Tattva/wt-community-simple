@@ -1,0 +1,38 @@
+[
+  {
+    "id": "notice-sankranti-utsav",
+    "title": "Makar Sankranti Community Utsav & Annadaan on 14 Jan",
+    "date": "2027-01-05",
+    "category": "Festival",
+    "summary": "Special morning prayers at 7:30 AM followed by community lunch for 1,200 neighbours at Indiranagar Hall.",
+    "urgent": true,
+    "href": "/events/makar-sankranti-community-utsav"
+  },
+  {
+    "id": "notice-winter-blanket",
+    "title": "Winter Blanket & Ration Kit Drive — Drop-off Open Till 20 Jan",
+    "date": "2027-01-03",
+    "category": "Relief Drive",
+    "summary": "Clean blankets, dry dals and rice accepted daily 8 AM – 7 PM at the 12th Main Road centre.",
+    "urgent": true,
+    "href": "/causes/annadaan-daily-kitchen"
+  },
+  {
+    "id": "notice-health-camp",
+    "title": "Free Eye & Diabetes Screening Camp — 24 Jan",
+    "date": "2027-01-02",
+    "category": "Health",
+    "summary": "Senior citizens and domestic workers receive free check-ups and reading glasses. Pre-register online.",
+    "urgent": false,
+    "href": "/events/free-eye-diabetes-camp"
+  },
+  {
+    "id": "notice-80g-fy26",
+    "title": "FY 2025–26 Consolidated 80G Certificates Ready",
+    "date": "2026-12-20",
+    "category": "Governance",
+    "summary": "Monthly donors can download their annual 80G summary or request a signed copy from the trust office.",
+    "urgent": false,
+    "href": "/reports"
+  }
+]

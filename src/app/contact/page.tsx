@@ -1,75 +1,70 @@
 import type { Metadata } from "next";
 
 import { ContactForm } from "@/components/features/contact-form";
-import { JsonLd } from "@/components/features/json-ld";
 import { MapEmbed } from "@/components/features/map-embed";
-import { Heading, Section, SectionHeading } from "@/components/primitives";
+import { Section, SectionHeading } from "@/components/primitives";
 import { ContactDetails } from "@/components/sections/contact-details";
 import { PageHeader } from "@/components/sections/page-header";
-import { getLegalPages, getServices, getSite } from "@/lib/data";
+import { getCauses, getLegalPageByKey, getSite } from "@/lib/data";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { directionsHref, mapEmbedSrc } from "@/lib/site-utils";
-
-const PATH = "/contact";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
-  const { seo } = site.pages.contact;
-  return pageMetadata(site, { title: seo.title, description: seo.description, path: PATH });
+  return pageMetadata(site, { path: "/contact", ...site.pages.contact.seo });
 }
 
 export default async function ContactPage() {
-  const [site, services, legalPages] = await Promise.all([getSite(), getServices(), getLegalPages()]);
-  const privacy = legalPages.find((p) => p.key === "privacy");
-  const { ui } = site;
-  const page = site.pages.contact;
-  const crumbs = [
-    { name: ui.home, path: "/" },
-    { name: page.header.title, path: PATH },
-  ];
+  const [site, causes, privacy] = await Promise.all([
+    getSite(),
+    getCauses(),
+    getLegalPageByKey("privacy"),
+  ]);
+  const { contact } = site.pages;
 
   return (
     <>
-      <PageHeader {...page.header} breadcrumbs={crumbs} breadcrumbLabel={ui.breadcrumb} />
+      <PageHeader
+        title={contact.header.title}
+        subtitle={contact.header.subtitle}
+        homeLabel={site.ui.home}
+        breadcrumbLabel={site.ui.breadcrumb}
+        crumbs={[{ label: contact.header.title }]}
+        breadcrumbJsonLd={breadcrumbJsonLd(site, [{ name: contact.header.title, path: "/contact" }])}
+      />
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <Heading level={2} size="lg" className="mb-2">
-              {page.form.title}
-            </Heading>
-            {page.form.subtitle ? <p className="mb-8 text-muted-foreground">{page.form.subtitle}</p> : null}
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-7">
+            <SectionHeading {...contact.form} align="left" />
             <ContactForm
-              copy={ui.form}
-              privacy={{ label: ui.cookie.policyLink, href: privacy ? `/legal/${privacy.slug}` : null }}
-              services={services.map((s) => ({ value: s.title, label: s.title }))}
+              copy={site.ui.form}
+              privacy={{ label: site.ui.cookie.policyLink, href: privacy ? `/legal/${privacy.slug}` : null }}
+              services={causes.map((c) => ({ value: c.slug, label: c.title }))}
               endpoint={site.forms.endpoint}
             />
           </div>
-          <div>
-            <Heading level={2} size="lg" className="mb-8">
-              {page.info.title}
-            </Heading>
-            <ContactDetails site={site} />
+
+          <div className="space-y-8 lg:col-span-5">
+            <div className="space-y-4">
+              <SectionHeading {...contact.info} align="left" />
+              <ContactDetails site={site} />
+            </div>
+
+            <div className="space-y-4">
+              <SectionHeading {...contact.map} align="left" />
+              <MapEmbed
+                lat={site.contact.geo.lat}
+                lng={site.contact.geo.lng}
+                label={site.business.name}
+                loadLabel={site.ui.map.load}
+                note={site.ui.map.note}
+                iframeTitle={site.ui.map.iframeTitle}
+              />
+            </div>
           </div>
         </div>
       </Section>
-
-      <Section tone="surface" aria-labelledby="contact-map">
-        <SectionHeading id="contact-map" {...page.map} />
-        <MapEmbed
-          src={mapEmbedSrc(site)}
-          title={ui.map.iframeTitle}
-          loadLabel={ui.map.load}
-          note={ui.map.note}
-          directionsHref={directionsHref(site)}
-          directionsLabel={ui.getDirections}
-          externalLabel={ui.externalLinkSuffix}
-        />
-      </Section>
-
-      <JsonLd data={breadcrumbJsonLd(site, crumbs)} />
     </>
   );
 }

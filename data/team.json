@@ -1,5 +1,20 @@
 [
-  { "name": "Asha Patil", "role": "Founder", "bio": "Started the business in 2015 and still leads every new project.", "sample": true },
-  { "name": "Rahul Deshmukh", "role": "Operations lead", "bio": "Makes sure every visit happens on time and to standard.", "sample": true },
-  { "name": "Neha Kulkarni", "role": "Customer care", "bio": "Your first point of contact for bookings and questions.", "sample": true }
+  {
+    "name": "Prof. Narayanan Swamy (Sample)",
+    "role": "Managing Trustee",
+    "bio": "Retired engineering professor overseeing Vidya Kendra curriculum and trust governance since 2014.",
+    "sample": true
+  },
+  {
+    "name": "Meenakshi Deshpande (Sample)",
+    "role": "Annadaan & Kitchen Coordinator",
+    "bio": "Leads daily meal planning, grain procurement and a 25-member kitchen volunteer roster.",
+    "sample": true
+  },
+  {
+    "name": "Dr. Arvind Kulkarni (Sample)",
+    "role": "Health Camp Director",
+    "bio": "Community physician coordinating monthly eye, diabetes and senior wellness camps.",
+    "sample": true
+  }
 ]

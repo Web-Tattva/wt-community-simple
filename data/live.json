@@ -1,0 +1,41 @@
+{
+  "featured": {
+    "videoId": "M7lc1UVf-VE",
+    "title": "Evening Bhajan, Community Briefing & Festival Broadcast",
+    "status": "scheduled",
+    "scheduleText": "Daily at 7:00 PM IST · Festival Specials at 8:00 AM",
+    "description": "Click play to load our YouTube stream directly without slowing down your page. Upcoming Makar Sankranti morning prayers will also be broadcast here.",
+    "poster": {
+      "src": "/images/live-poster.webp",
+      "alt": "Evening prayer and community broadcast poster",
+      "width": 1200,
+      "height": 675
+    }
+  },
+  "recordings": [
+    {
+      "id": "rec-1",
+      "videoId": "M7lc1UVf-VE",
+      "title": "Annual Day Cultural Programme & Student Awards",
+      "date": "2026-11-14",
+      "duration": "48 mins",
+      "category": "Cultural"
+    },
+    {
+      "id": "rec-2",
+      "videoId": "M7lc1UVf-VE",
+      "title": "Preventive Diabetes & Senior Care Talk by Dr. Kulkarni",
+      "date": "2026-10-18",
+      "duration": "32 mins",
+      "category": "Health Talk"
+    },
+    {
+      "id": "rec-3",
+      "videoId": "M7lc1UVf-VE",
+      "title": "Bengaluru Lake Rejuvenation — Citizen Panel",
+      "date": "2026-09-05",
+      "duration": "41 mins",
+      "category": "Civic Forum"
+    }
+  ]
+}

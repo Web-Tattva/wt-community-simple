@@ -1,6 +1,26 @@
 [
-  { "value": "10+", "label": "Years of experience", "sample": true },
-  { "value": "2,500+", "label": "Happy customers", "sample": true },
-  { "value": "4.8/5", "label": "Average rating", "sample": true },
-  { "value": "7 days", "label": "Booking window", "sample": true }
+  {
+    "value": "1,64,000+",
+    "label": "Midday meals served",
+    "note": "Since 2014 (Sample)",
+    "sample": true
+  },
+  {
+    "value": "120",
+    "label": "Students mentored daily",
+    "note": "Vidya Kendra (Sample)",
+    "sample": true
+  },
+  {
+    "value": "380+",
+    "label": "Active neighbourhood volunteers",
+    "note": "Across East Bengaluru (Sample)",
+    "sample": true
+  },
+  {
+    "value": "89%",
+    "label": "Direct programme spend",
+    "note": "FY 2025–26 audit (Sample)",
+    "sample": true
+  }
 ]

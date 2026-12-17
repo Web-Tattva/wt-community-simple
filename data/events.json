@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "makar-sankranti-community-utsav",
+    "title": "Makar Sankranti Community Utsav & Annadaan",
+    "category": "Festival",
+    "date": "2027-01-14",
+    "time": "07:30 AM",
+    "endTime": "02:00 PM",
+    "venue": "Sahyog Main Hall, 12th Main, Indiranagar",
+    "summary": "Morning prayer, ellu-bella distribution, children's folk music and community lunch for 1,200+ neighbours.",
+    "description": [
+      "Celebrate Makar Sankranti with the entire neighbourhood. Morning programmes open with traditional flute and bhajan recitals at 7:30 AM, followed by ellu-bella exchange and a sit-down festive banana-leaf lunch from 11:30 AM onwards.",
+      "Families are welcome to reserve free entry passes in advance to help our kitchen volunteers plan meal quantities without waste."
+    ],
+    "image": {
+      "src": "/images/events/utsav.webp",
+      "alt": "Makar Sankranti community utsav illustration",
+      "width": 900,
+      "height": 600
+    },
+    "entryFeeInr": 0,
+    "capacity": 1200,
+    "spotsLeft": 185,
+    "featured": true,
+    "rsvpEnabled": true
+  },
+  {
+    "slug": "free-eye-diabetes-camp",
+    "title": "Free Eye, BP & Diabetes Screening Camp",
+    "category": "Health Camp",
+    "date": "2027-01-24",
+    "time": "08:30 AM",
+    "endTime": "01:30 PM",
+    "venue": "Sahyog Courtyard, Indiranagar",
+    "summary": "Fasting blood sugar, retinal screening, physician consultation and free prescription reading glasses.",
+    "description": [
+      "Conducted in partnership with volunteer ophthalmologists and general physicians. Please arrive between 8:30 AM and 10:00 AM if you wish to take a fasting blood sugar test.",
+      "Free reading glasses will be dispensed on the spot; cataract referrals are scheduled for the following week."
+    ],
+    "image": {
+      "src": "/images/events/health-camp.webp",
+      "alt": "Free eye and diabetes health camp illustration",
+      "width": 900,
+      "height": 600
+    },
+    "entryFeeInr": 0,
+    "capacity": 250,
+    "spotsLeft": 64,
+    "featured": true,
+    "rsvpEnabled": true
+  },
+  {
+    "slug": "halasuru-lake-cleanup-plantation",
+    "title": "Halasuru Lake Bund Clean-up & Sapling Drive",
+    "category": "Environment",
+    "date": "2027-02-07",
+    "time": "06:45 AM",
+    "endTime": "09:30 AM",
+    "venue": "Halasuru Lake East Gate, Bengaluru",
+    "summary": "Morning plastic clean-up, composting demo and planting 60 native saplings with citizen volunteers.",
+    "description": [
+      "Gloves, cloth bags, saplings and drinking water stations are provided at the gate. Please carry your own reusable water bottle and wear closed shoes."
+    ],
+    "image": {
+      "src": "/images/events/lake-cleanup.webp",
+      "alt": "Halasuru lake clean-up and plantation illustration",
+      "width": 900,
+      "height": 600
+    },
+    "entryFeeInr": 0,
+    "capacity": 150,
+    "spotsLeft": 42,
+    "featured": true,
+    "rsvpEnabled": true
+  },
+  {
+    "slug": "classical-evening-fundraiser",
+    "title": "Swar-Seva Classical Music Evening (Fundraiser)",
+    "category": "Cultural",
+    "date": "2027-02-21",
+    "time": "06:00 PM",
+    "endTime": "08:30 PM",
+    "venue": "Sahyog Auditorium, Indiranagar",
+    "summary": "Hindustani & Carnatic jugalbandi concert raising funds for Vidya Kendra student scholarships.",
+    "description": [
+      "An intimate 200-seat acoustic evening featuring acclaimed Bengaluru musicians. 100% of donor pass proceeds go towards Class 10 student scholarships."
+    ],
+    "image": {
+      "src": "/images/events/youth-workshop.webp",
+      "alt": "Classical music fundraiser evening illustration",
+      "width": 900,
+      "height": 600
+    },
+    "entryFeeInr": 250,
+    "capacity": 200,
+    "spotsLeft": 38,
+    "featured": false,
+    "rsvpEnabled": true
+  }
+]

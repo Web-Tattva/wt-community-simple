@@ -1,7 +1,22 @@
 [
-  { "question": "Which areas do you serve?", "answer": "We serve all of Pune and nearby areas. Message us your location and we will confirm availability." },
-  { "question": "How do I book?", "answer": "Call us, send a WhatsApp message or use the contact form. We will confirm a time slot that suits you." },
-  { "question": "How much does it cost?", "answer": "Prices depend on the service. You always get a clear quote before any work starts, with no hidden charges." },
-  { "question": "Which payment methods do you accept?", "answer": "We accept UPI, cards, bank transfer and cash." },
-  { "question": "Can I reschedule?", "answer": "Yes. Let us know at least a few hours in advance and we will find a new slot." }
+  {
+    "question": "Are donations eligible for Section 80G income tax deduction?",
+    "answer": "Yes. Contributions to Sahyog Seva Sangh Charitable Trust are eligible for 50% tax deduction under Section 80G of the Income Tax Act. Enter your 10-character PAN on the Donate page to generate an 80G receipt."
+  },
+  {
+    "question": "Can I donate grains, books or clothes instead of money?",
+    "answer": "Yes! Dry rations (rice, toor dal, cooking oil), notebooks, school bags and clean blankets are accepted daily between 8:00 AM and 7:00 PM at our Indiranagar centre."
+  },
+  {
+    "question": "How do I volunteer if I can only spare weekends?",
+    "answer": "Most of our health camps, lake clean-ups and cultural events happen on Saturday and Sunday mornings. Fill out the Volunteer form and select 'Weekends' as your availability."
+  },
+  {
+    "question": "Do I need to pay for community event passes?",
+    "answer": "Festivals, health camps and clean-up drives are completely free to attend. Occasional cultural fundraiser concerts carry a nominal donor pass fee that goes directly to student scholarships."
+  },
+  {
+    "question": "Where can I inspect your audited financial statements?",
+    "answer": "All annual impact reports, audited balance sheets and Form 10AC (80G/12A) certificates are published openly on our Reports page."
+  }
 ]

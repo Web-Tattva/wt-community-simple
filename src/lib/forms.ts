@@ -1,41 +1,50 @@
 /**
- * Form submission. Client-safe: never import data.ts or content JSON here, or the whole
- * content tree ends up in the browser bundle. The page reads `site.forms.endpoint` on the
- * server and passes it to the form component, which passes it in here.
- *
- * Today:
- * - if `endpoint` is set (site.json forms.endpoint), POSTs JSON to it;
- * - otherwise it is a stub that validates and resolves successfully (nothing is sent).
- * A backend can replace this body later; the contact form UI does not change.
+ * Form submission. Client-safe: never import data.ts or content JSON here.
  */
-import { contactFormSchema, type ContactFormInput, type FormKind, type SubmitFormResult } from "./schema";
+import type { FormKind } from "./form-schemas";
 
-export async function submitForm(
+export type SubmitFormResult =
+  | { ok: true; reference: string }
+  | { ok: false; error: "invalid" | "network" };
+
+const PREFIXES: Record<FormKind, string> = {
+  contact: "MSG",
+  volunteer: "VOL",
+  donate: "80G-2026",
+  rsvp: "PASS",
+};
+
+function makeReference(kind: FormKind): string {
+  const code = Math.random().toString(36).slice(2, 7).toUpperCase();
+  return `${PREFIXES[kind]}-${code}`;
+}
+
+export async function submitForm<T extends Record<string, unknown>>(
   kind: FormKind,
-  input: ContactFormInput,
+  input: T,
   endpoint: string,
 ): Promise<SubmitFormResult> {
-  const parsed = contactFormSchema.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "invalid" };
-
-  const { company, ...values } = parsed.data;
-  if (company) return { ok: true }; // honeypot filled: silently drop spam
+  if (typeof input.company === "string" && input.company.length > 0) {
+    return { ok: true, reference: makeReference(kind) };
+  }
 
   if (!endpoint) {
     if (process.env.NODE_ENV !== "production") {
-      console.info(`[submitForm stub] ${kind}`, values);
+      console.info(`[submitForm stub] ${kind}`, input);
     }
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    return { ok: true };
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    return { ok: true, reference: makeReference(kind) };
   }
 
   try {
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ form: kind, ...values }),
+      body: JSON.stringify({ form: kind, ...input }),
     });
-    return res.ok ? { ok: true } : { ok: false, error: "network" };
+    return res.ok
+      ? { ok: true, reference: makeReference(kind) }
+      : { ok: false, error: "network" };
   } catch {
     return { ok: false, error: "network" };
   }

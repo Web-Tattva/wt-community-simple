@@ -1,0 +1,74 @@
+[
+  {
+    "id": "morning-prayer",
+    "group": "Daily Programmes",
+    "title": "Morning Suprabhatam & Meditation",
+    "time": "06:30 AM – 07:30 AM",
+    "days": "Daily",
+    "location": "Prayer Hall (Ground Floor)",
+    "notes": "Open to all; quiet seating provided"
+  },
+  {
+    "id": "annadaan-lunch",
+    "group": "Daily Programmes",
+    "title": "Annadaan Midday Meal Seva",
+    "time": "12:00 PM – 02:00 PM",
+    "days": "Daily",
+    "location": "Annadaan Dining Hall",
+    "notes": "450 meals served; grain donations accepted 8 AM – 7 PM"
+  },
+  {
+    "id": "reading-room",
+    "group": "Daily Programmes",
+    "title": "Free Library & Senior Reading Room",
+    "time": "09:00 AM – 07:00 PM",
+    "days": "Mon – Sat",
+    "location": "First Floor Library",
+    "notes": "Newspapers, Kannada & English books, drinking water"
+  },
+  {
+    "id": "vidya-kendra",
+    "group": "Daily Programmes",
+    "title": "Vidya Kendra Evening Study Centre",
+    "time": "05:00 PM – 07:00 PM",
+    "days": "Mon – Fri",
+    "location": "Classrooms 1–3",
+    "notes": "Classes 4 to 10; volunteer tutors report at 4:45 PM"
+  },
+  {
+    "id": "evening-aarti",
+    "group": "Daily Programmes",
+    "title": "Evening Bhajan & Aarti (Live on YouTube)",
+    "time": "07:00 PM – 07:45 PM",
+    "days": "Daily",
+    "location": "Prayer Hall & YouTube Live",
+    "notes": "Streamed live on our /live page"
+  },
+  {
+    "id": "saturday-yoga",
+    "group": "Weekly Sevas",
+    "title": "Community Pranayama & Gentle Yoga",
+    "time": "07:00 AM – 08:00 AM",
+    "days": "Saturdays",
+    "location": "Rooftop Courtyard",
+    "notes": "Bring your own mat; free entry"
+  },
+  {
+    "id": "sunday-ration",
+    "group": "Weekly Sevas",
+    "title": "Senior Citizen Dry Ration Distribution",
+    "time": "09:30 AM – 12:00 PM",
+    "days": "1st & 3rd Sundays",
+    "location": "Trust Courtyard",
+    "notes": "Registered beneficiary cards verified at desk"
+  },
+  {
+    "id": "trust-office",
+    "group": "Office & Helpdesk",
+    "title": "Donor Desk, 80G Receipts & Volunteer Intake",
+    "time": "09:30 AM – 06:30 PM",
+    "days": "Mon – Sat",
+    "location": "Admin Office, Room 101",
+    "notes": "Closed on Sundays and gazetted public holidays"
+  }
+]

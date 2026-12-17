@@ -1,108 +1,99 @@
-# wt-base: Web Tattva base template
+# wt-community-simple: Temples, NGOs, Community & Events, "Simple Clean"
 
-The starter every Web Tattva foundation (niche) template is created from, and through those, every client site.
-Frontend only for now. A backend will replace the data layer later.
+A Web Tattva **foundation template**, created from [wt-base](https://github.com/Web-Tattva/wt-base). It covers the **Temples, NGOs, Community & Events** family in the **Simple Clean** style: clean white layout, one accent colour, clear type, Tailwind + CSS transitions only (no JS animation library). It is the fastest kit and the default for budget sites.
 
-Also read `AGENTS.md`: this project uses Next.js 16, which differs from older Next.js. Check `node_modules/next/dist/docs/` before using an API you are unsure of.
+Signature moment: **Simple, fast, accessible; notices and events first** — pinned notices and the next upcoming event appear above the fold right beside the hero, with a live event countdown, donation progress bars, and an 80G receipt flow.
+
+The demo is a fictional community welfare organisation (**"Sahyog Seva Sangh"**, Indiranagar, Bengaluru, INR amounts). Client sites and other niches are made by editing only `content/*.json`, `data/*.json`, `public/images/` and the theme tokens.
+
+Frontend only. Forms, event RSVPs and donations are UI-only with mock responses (see `src/lib/forms.ts`). A backend will replace the data layer later.
+
+## Niches this template suits
+
+Any community, civic, spiritual, charitable or public-event organisation (21+ categories):
+
+- **NGOs & Welfare**: NGOs, charitable trusts, foundations, community organisations, social welfare organisations, educational trusts, animal shelters.
+- **Temples & Spiritual**: Temples, religious organisations, spiritual centres, meditation organisations, religious event organisers, heritage organisations, cultural associations.
+- **Events & Public Venues**: Event ticketing companies, museums, exhibition organisers, gaming centres, escape rooms, amusement centres, water park operators.
+- **Not a good fit**: Local home-repair trades with instant quantity calculators (use `wt-services-simple`) or multi-product e-commerce carts.
 
 ## Stack
 
-Next.js 16 (App Router, static export by default) · React 19 · TypeScript strict · Tailwind CSS 4 · shadcn/ui (Radix) · next/font · zod 4 · react-hook-form · motion (LazyMotion) · Lenis (optional) · pnpm.
+Next.js 16 (App Router, static export) · React 19 · TypeScript strict · Tailwind CSS 4 · next/font · zod 4 (lazy-loaded on form pages via `src/lib/lazy-resolver.ts`) · react-hook-form · pnpm. **No animation library**: motion is Tailwind + CSS transitions only.
 
 ## Rules (do not break these)
 
-1. **No business text inside components.** Every word a visitor can read comes from JSON:
-   - `content/site.json`: business info, contact, nav, footer, SEO, compliance flags, feature flags, page copy (`pages`), and UI microcopy (`ui`: button labels, form labels, error messages, aria-labels, 404 text).
-   - `content/legal.json`: legal page templates with `{{placeholders}}`.
-   - `data/*.json`: lists (services, team, testimonials, faqs, gallery, stats).
-   - If you need a new string, add it to the JSON **and** to the zod schema in `src/lib/schema.ts`, then pass it in as a prop.
-2. **All data access goes through `src/lib/data.ts`.** Pages and components never import JSON files and never `fetch` content. They call `getSite()`, `getServices()`, `getItem()`, and so on. `data.ts` is server-only. Form submission is `submitForm()` in the client-safe `src/lib/forms.ts`; the page passes `site.forms.endpoint` to the form as a prop. Keep these functions async and keep their return types stable: the backend will swap their bodies, not their signatures.
-3. **Every content file has a strict zod schema** in `src/lib/schema.ts`. Unknown keys are errors. When you add a field, update the schema, the JSON, and (if needed) `scripts/validate-content.ts`. `pnpm validate` must pass.
-4. **Keep the template generic.** No niche-specific wording, layouts, colours or features in wt-base. Niche ideas belong in a foundation template created from wt-base.
-5. **Visual values live in `src/theme/tokens.ts`** (colours, radius, shadow, spacing, motion) and `src/theme/fonts.ts`. Do not hard-code brand colours in components. Use the Tailwind utilities mapped in `src/app/globals.css` (`bg-primary`, `text-muted-foreground`, `bg-surface`, `py-section`, `max-w-site`, `font-heading`...).
-6. **Static-export safe.** No cookies/headers/request-time APIs, no server actions, no API routes, no `next.config` redirects/rewrites/headers. Every dynamic route has `generateStaticParams` and `dynamicParams = false`. Metadata routes use `export const dynamic = "force-static"`.
-7. **Performance budget: Lighthouse mobile 90+ on every page.** Do not add `<Reveal>` or any animation to above-the-fold content (it delays LCP). Never use `backdrop-blur`/`backdrop-filter` on fixed or sticky elements: measured on this template it added about 1.5 s of Total Blocking Time and cost 20+ Lighthouse points. Use a near-opaque background instead. Content images must be WebP/AVIF (run `pnpm images`), never large SVG illustrations: rasterising the old SVG hero placeholder alone cost about 1 s of main-thread time. Third-party embeds (maps, video, chat widgets) load on click, like `MapEmbed` and `YouTubeLite`. Client components import only what they need: never import `src/lib/site-utils.ts`, `schema.ts` values or `data.ts` from a client component unless that page really needs zod (only the contact form does). Use `src/lib/paths.ts` for client-safe helpers.
-8. **Accessibility.** One `<h1>` per page (Hero or PageHeader). Icons are decorative unless given a `label`. Interactive elements are at least 40px tall. External links open in a new tab and include `ui.externalLinkSuffix` for screen readers.
-9. **Honest content.** Placeholder testimonials, team members and stats carry `"sample": true` and show a visible "Sample" badge. Sample reviews are never emitted as structured data. `pnpm validate` blocks a live site (`demoBadge.enabled: false`) that still has sample items, example.com addresses or the sample phone number.
+1. **No business text inside components.** Every word a visitor can read comes from `content/*.json` or `data/*.json`.
+2. **All data access goes through `src/lib/data.ts`.** Pages and components never import JSON files directly. `data.ts` is server-only.
+3. **Every content file has a strict zod schema** in `src/lib/schema.ts`. `pnpm validate` must pass.
+4. **Keep the template generic within its family.** Nothing Bengaluru- or NGO-specific in components; all copy, timings, causes and events live in JSON.
+5. **Visual values live in `src/theme/tokens.ts`** and `src/theme/fonts.ts`. Never hard-code colours in components.
+6. **Static-export safe.** No cookies/headers/request-time APIs, no server actions, no API routes. Every dynamic route has `generateStaticParams` and `dynamicParams = false`.
+7. **Performance budget.** Lighthouse mobile performance 85+ (90+ with `features.lite`). Keep `<Reveal>` off above-the-fold content, no `backdrop-blur` on sticky headers, use native `<details>` for FAQs, native HTML Popover API for the mobile menu, and `lazyZodResolver` for forms.
+8. **Honest content.** Placeholder testimonials, team, stats and reports carry `"sample": true` and show a visible "Sample" badge.
 
-## Map of the code
+## Switching the colour preset and font pairing
 
-```
-content/site.json          business + page copy + UI strings + flags (single source of text)
-content/legal.json         privacy / terms / refund / shipping templates ({{placeholders}})
-data/*.json                services, team, testimonials, faqs, gallery, stats
-public/images/             images (ship pre-optimised WebP/AVIF/SVG: no optimiser in static export)
-scripts/validate-content.ts  `pnpm validate`: schemas + cross-file checks
-scripts/postbuild.ts       flattens prefetch files in out/ (works around a Next.js export bug on Windows)
-scripts/optimize-images.ts `pnpm images`: JPG/PNG -> WebP
-src/lib/schema.ts          zod schemas + types for all content and forms
-src/lib/data.ts            data access layer, server-only (the only thing a backend replaces, with forms.ts)
-src/lib/forms.ts           client-safe submitForm(kind, input, endpoint)
-src/lib/site-utils.ts      server helpers: tel/WhatsApp/maps links, hours, absolute URLs
-src/lib/paths.ts           client-safe helpers (no imports)
-src/lib/routes.ts          static routes list (sitemap + link validation)
-src/lib/seo/               metadata builder, JSON-LD builders, category -> schema.org type
-src/theme/                 tokens.ts (design tokens -> CSS variables), fonts.ts (next/font)
-src/components/ui/         shadcn/ui source (edit sparingly; keep shadcn conventions)
-src/components/primitives/ Container, Section, Grid, Heading, Button, Card, Badge, Icon, Image, Modal, Drawer, Tabs, Accordion, SmartLink
-src/components/forms/      react-hook-form + zod fields (TextField, TextareaField, SelectField, CheckboxField)
-src/components/layout/     Header, MobileMenu, NavLinks, Footer, SiteLogo
-src/components/features/   WhatsAppButton, MobileCallBar, ContactForm, MapEmbed, YouTubeLite, CookieNotice, DemoBadge, JsonLd
-src/components/sections/   Hero, PageHeader, ServicesGrid, StatsBand, Testimonials, TeamGrid, FaqList, GalleryGrid, ContactDetails, CtaBand, ValuesGrid
-src/components/motion/     MotionProvider (reduced motion + lite flag), Reveal, SmoothScrollProvider (Lenis)
-src/components/theme/      ThemeScript (no-flash light/dark), ThemeToggle
-src/app/                   routes: / about services services/[slug] gallery faq contact legal/[slug] 404, sitemap.xml, robots.txt, og.png
-```
+- **Colour:** `content/site.json` → `theme.colorPreset`:
+  - `"teal"` (default): NGOs, community organisations, social welfare, animal shelters.
+  - `"saffron"`: Temples, spiritual centres, cultural associations, religious events.
+  - `"indigo"`: Educational trusts, museums, foundations, exhibition organisers.
+  Presets live in `COLOR_PRESETS` in `src/theme/tokens.ts` and `COLOR_PRESET_NAMES` in `src/theme/presets.ts`.
+- **Fonts:** change the one import in `src/theme/fonts.ts`:
+  - `./font-pairings/modern` (default): Plus Jakarta Sans headings + Inter body.
+  - `./font-pairings/classic`: Source Serif 4 headings + Source Sans 3 body (temples, heritage, trusts).
 
-## Commands
+## Sections & Family UI Blocks
 
-```bash
-pnpm dev          # local dev server
-pnpm validate     # validate all content (runs automatically before build)
-pnpm lint         # ESLint
-pnpm typecheck    # route types + tsc --noEmit
-pnpm check        # validate + lint + typecheck
-pnpm build        # validate + static export to out/
-pnpm preview      # serve out/ locally (after build)
-pnpm images       # convert public/images/*.jpg|png to optimised WebP
-```
+Every section is a component in `src/components/sections/` taking data and copy as props. Each page lists its section order in `content/site.json` → `pages.<page>.sections`, rendered by `<SectionList>` (`src/components/sections/registry.tsx`).
 
-Before you finish any change: `pnpm check && pnpm build` must pass.
+### Shared sections (`SHARED_SECTION_KEYS`)
 
-## Feature flags (content/site.json)
+| Key | Component | Props (besides `tone`, `id`) | Data |
+| --- | --- | --- | --- |
+| `notices` | `NoticesSection` | `copy`, `notices`, `learnMoreLabel` | `data/notices.json` |
+| `causes` | `CausesSection` | `copy`, `causes`, `ui`, `learnMoreLabel`, `viewAll?` | `data/causes.json` |
+| `events` | `EventsSection` | `copy`, `events`, `ui`, `viewAll?` | `data/events.json` |
+| `countdown` | `CountdownSection` | `copy`, `event?`, `ui` | `data/events.json` (next featured) |
+| `timings` | `TimingsSection` | `copy`, `timings`, `grouped?`, `notice?`, `viewAll?` | `data/timings.json` |
+| `stats` | `StatsBand` | `stats`, `title` | `data/stats.json` |
+| `live` | `LiveSection` | `copy`, `live`, `playLabel`, `viewAll?` | `data/live.json` |
+| `gallery` | `GalleryGrid` | `items` | `data/gallery.json` |
+| `testimonials` | `Testimonials` | `testimonials`, `sampleLabel` | `data/testimonials.json` |
+| `volunteerCta` | `VolunteerCtaSection` | `copy`, `externalLabel` | `site.json` → `blocks.volunteerCta` |
+| `faq` | `FaqSection` | `copy?`, `faqs`, `limit?`, `viewAll?` | `data/faqs.json` |
+| `cta` | `CtaBand` | `title`, `subtitle?`, `primary`, `secondary?`, `externalLabel` | `site.json` → `blocks.cta` |
+| `team` | `TeamGrid` | `members`, `sampleLabel` | `data/team.json` |
 
-| Flag | Effect |
+### Family UI blocks (`src/components/features/`)
+
+- `DonationProgress` (`donation-progress.tsx`): Accessible INR progress bar (`raisedInr`, `goalInr`, `supportersCount`, `labels`).
+- `EventCountdown` (`event-countdown.tsx`): Live Days/Hours/Minutes countdown (`targetDateIso`, `labels`).
+- `TimingsCard` (`timings-card.tsx`): Programme/darshan timing card (`item`).
+- `DonateFlow` (`donate-flow.tsx`): Cause selector, one-time/monthly toggle, INR presets + custom amount, 80G PAN validation, mock payment & printable 80G receipt screen.
+- `EventsDirectory` (`events-directory.tsx`): List / Calendar month view toggle + category filter.
+- `EventRsvpForm` (`event-rsvp-form.tsx`): Pass/seat selector with live INR total and mock pass reference.
+- `VolunteerForm` (`volunteer-form.tsx`): Area, role, availability form with mock reference.
+- `YouTubeLite` (`youtube-lite.tsx`): Click-to-load YouTube embed with local WebP poster fallback.
+- `ReportsDirectory` (`reports-directory.tsx`): Category filter + mock PDF download preview.
+- `GalleryFilter` (`gallery-filter.tsx`): Category filter for gallery photos.
+
+## Pages and routes
+
+`/` · `/about/` · `/causes/` · `/causes/<slug>/` · `/donate/` · `/events/` · `/events/<slug>/` · `/timings/` · `/gallery/` · `/live/` · `/volunteer/` · `/reports/` · `/faq/` · `/contact/` · `/legal/<slug>/` · `404`
+
+## JSON files to edit when adapting to a new niche
+
+| File | What to change |
 | --- | --- |
-| `features.lite` | Turns off reveal animations and smooth scroll (fastest possible site). |
-| `features.smoothScroll` | Lenis smooth scrolling (off by default; ignored when `lite` or reduced motion). |
-| `features.whatsappButton` | Floating WhatsApp button with the prefilled `contact.whatsappMessage`. |
-| `features.mobileCallBar` | Sticky Call + WhatsApp bar on phones (the floating WhatsApp button then hides on phones). |
-| `features.themeToggle` | Light/dark switch in the header. `theme.defaultMode` sets the starting mode. |
-| `demoBadge.enabled` | "Demo website by Web Tattva" pill. **false = live client site** (stricter validation). |
-| `compliance.cookieNotice` | Cookie/storage notice. |
-| `compliance.legalPages.*` | Which legal pages are built and linked in the footer. |
-| `seo.noindex` | Keeps the site out of search engines (robots.txt disallow, meta noindex, empty sitemap). Use for demos. |
-| `forms.endpoint` | Empty = stub. An https URL = the contact form POSTs JSON there. |
-
-## How to adapt this template to a niche
-
-Goal: a foundation template (e.g. `wt-dentist`, `wt-restaurant`) that still follows every rule above.
-
-1. **Create the repo from the template.** On GitHub use "Use this template" on Web-Tattva/wt-base, or `gh repo create Web-Tattva/wt-<niche> --template Web-Tattva/wt-base --public --clone`. Then `pnpm install`.
-2. **Set the category.** `business.category` in `content/site.json` (see `src/lib/seo/categories.ts` for the list and the schema.org type each one maps to). Add a new key there if the niche is missing. Use `business.schemaType` only for one-off overrides.
-3. **Write niche sample content.** Replace the copy in `content/site.json` (`pages`, `nav`, `footer`, `seo`) and the lists in `data/*.json` with realistic, niche-specific sample content. Keep `"sample": true` on testimonials, team and stats. Keep `demoBadge.enabled: true` and `seo.noindex: true` in the foundation template.
-4. **Re-skin.** Change colours, radius and shadows in `src/theme/tokens.ts` (check AA contrast for every foreground/background pair), fonts in `src/theme/fonts.ts`, and `tokens.og` for the share image. Replace `public/images/*` with optimised images (drop JPG/PNG in, run `pnpm images`, use the .webp with the printed `width`/`height` in JSON; aim for at most about 200 KB each) and `src/app/icon.svg`.
-5. **Pick icons.** Content references icons by key. Add any missing lucide icon to `src/components/primitives/icon-names.ts` and `icon-registry.ts`.
-6. **Add niche data or pages, the right way.**
-   - New list (e.g. `data/menu.json`): add a zod schema in `schema.ts`, a getter in `data.ts` (validated, async), checks in `scripts/validate-content.ts`, then a section component that receives data and copy as props.
-   - New page (e.g. `src/app/menu/page.tsx`): copy in `site.json` → `pages.menu` (schema too), metadata via `pageMetadata()`, breadcrumbs JSON-LD, add the path to `src/lib/routes.ts` so the sitemap and link checks include it.
-   - New UI strings go in `site.json` → `ui` (and the schema).
-7. **Keep it shared.** If a change would help every niche (a bug fix, a better primitive), make it in wt-base first and pull it into the foundation templates.
-8. **Verify.** `pnpm check && pnpm build`, then run Lighthouse (mobile) on the home page and one inner page: 90+ on Performance, Accessibility, Best Practices and SEO.
-
-## Making a client site from a foundation template
-
-1. Create the repo from the foundation template.
-2. Replace all of `content/site.json` and `data/*.json` with the client's real details. Remove or replace every `"sample": true` item.
-3. Set `url` to the real domain, `seo.noindex: false`, `demoBadge.enabled: false`, check `compliance` (legal pages, `jurisdiction`, `gstin`, `grievanceOfficer`, `legalLastUpdated`). Have the client review the legal text: it is a generic starting point, not legal advice.
-4. `pnpm build` (validation will refuse placeholders on a live site), then deploy.
+| `content/site.json` | `business` (name, category, registrationNo, pan80g), `contact`, `nav`, `footer`, `seo`, `theme.colorPreset`, `features`, `blocks`, `pages` (copy + section order), `ui` |
+| `content/legal.json` | Review privacy / terms / refund wording for the niche |
+| `data/notices.json` | Pinned community notices & urgent alerts |
+| `data/causes.json` | Causes or Sevas, INR goals, raised amounts, impact tiers |
+| `data/events.json` | Upcoming festivals, camps, workshops, dates, venues, entry fees |
+| `data/timings.json` | Daily & weekly darshan / programme / office timings |
+| `data/reports.json` | Annual reports, audited financials, 80G/12A certificates |
+| `data/live.json` | YouTube live stream ID, schedule, poster and past recordings |
+| `data/gallery.json` | Categorised community photos |
+| `data/stats.json`, `data/team.json`, `data/testimonials.json`, `data/faqs.json` | Impact counters, trustees, community voices, FAQs |
+| `public/images/`, `src/app/icon.svg` | WebP images (≤ ~200 KB each) and favicon |
